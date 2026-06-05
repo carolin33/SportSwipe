@@ -1,0 +1,20 @@
+﻿@model SportSwipe.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Logowanie do panelu";
+}
+
+<div class="main">
+    <h2>Panel Administratora</h2>
+    <form asp-action="Login" method="post">
+        <input asp-for="Username"/>
+        <span asp-validation-for="Username"></span>
+        <input asp-for="Password"/>
+        <span asp-validation-for="Password"></span>
+        <button type="submit">Zaloguj się</button>
+    </form>
+</div>
+
+
+@section Scripts {
+    <partial name"_ValidationScriptsPartial"/>
+}
