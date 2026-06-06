@@ -232,7 +232,7 @@
     justify-content: flex-end;
 }
 
-    .saved-event-card__meta span {
+ .saved-event-card__meta span {
         padding: 8px 12px;
         border-radius: var(--radius-full);
         background: #eff6ff;
@@ -240,3 +240,75 @@
         font-size: 0.85rem;
         font-weight: 800;
     }
+
+
+.find-event-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.sport-ticker {
+    position: absolute;
+    top: 40px;
+    bottom: 40px;
+    z-index: 0;
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.18;
+}
+
+.sport-ticker--left {
+    left: 26px;
+}
+
+.sport-ticker--right {
+    right: 26px;
+}
+
+.sport-ticker__track {
+    display: flex;
+    gap: 28px;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+    font-size: clamp(2.6rem, 5vw, 5.4rem);
+    font-weight: 950;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    animation: verticalTicker 34s linear infinite;
+}
+
+.sport-ticker--right .sport-ticker__track {
+    animation-direction: reverse;
+    color: var(--color-accent-dark);
+}
+
+.sport-ticker__track span::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-block: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.find-event-section__header,
+.filters,
+.swipe {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes verticalTicker {
+    from {
+        transform: translateY(18%);
+    }
+
+    to {
+        transform: translateY(-18%);
+    }
+}

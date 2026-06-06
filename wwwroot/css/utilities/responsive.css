@@ -85,4 +85,8 @@
     .saved-event-card__meta {
         justify-content: flex-start;
     }
+
+    .sport-ticker {
+        display: none;
+    }
 }
