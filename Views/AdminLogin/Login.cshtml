@@ -1,17 +1,32 @@
 ﻿@model SportSwipe.Models.LoginViewModel
 @{
-    ViewData["Title"] = "Logowanie do panelu";
+    ViewData["Title"] = "Logowanie do panelu CMS";
 }
 
-<div class="main">
-    <h2>Panel Administratora</h2>
-    <form asp-action="Login" method="post">
-        <input asp-for="Username"/>
-        <span asp-validation-for="Username"></span>
-        <input asp-for="Password"/>
-        <span asp-validation-for="Password"></span>
-        <button type="submit">Zaloguj się</button>
-    </form>
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg" style="width: 100%; max-width: 400px;">
+        <div class="card-body p-4">
+            <h2 class="text-center mb-4">Panel Logowania</h2>
+
+            <form asp-action="Login" method="post">
+                <div class="mb-2">
+                    <label asp-for="Username" class="form-label">Login</label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+
+                <div class="mb-2">
+                    <label asp-for="Password" class="form-label">Hasło</label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn--primary">Zaloguj się</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 
 

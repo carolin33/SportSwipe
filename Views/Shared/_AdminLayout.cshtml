@@ -9,21 +9,24 @@
     <link rel="stylesheet" href="~/SportSwipe.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="main d-flex">
-        <div class="sidebar col-md-2">
-            <div class="container-fluid bg-danger card shadow-sm">
-                <div class="card-header fw-bold">Admin Panel</div>
-                <img src="#" alt="SportSwipe Logo" width="150px;"/>
+    <div class="d-flex">
+        <div class="bg-light border-end" style="width: 250px; min-height: 100vh;">
+            <div class="p-3 text-center border-bottom">
+                <a class="site-navbar__brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="site-navbar__logo">S</span>
+                    Panel CMS
+                </a>
             </div>
-            <ul class="nav flex-column ">
+
+            <ul class="nav flex-column p-3">
                 <li class="nav-item">
                     <a class="nav-link text-dark" asp-controller="Admin" asp-action="Index">Pulpit</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark" asp-controller="Admin" asp-action="Index">Lista Wydarzeń</a>
+                    <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="Index">Lista Wydarzeń</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark" asp-controller="Admin" asp-action="Create">Dodaj Wydarzenie</a>
+                    <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="Create">Dodaj Wydarzenie</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-dark" asp-controller="AdminContent" asp-action="Edit">Zarządzanie Treścią</a>
@@ -37,10 +40,15 @@
                 </li>
             </ul>
         </div>
-        <div class="content col-md-9">
-            @RenderBody()
-        </div>
 
+        <div id="page-content-wrapper" class="flex-grow-1">
+            <nav class="navbar navbar-light bg-light border-bottom p-3">
+                <span class="navbar-text fw-bold">Panel Administracyjny</span>
+            </nav>
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
