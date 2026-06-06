@@ -1,0 +1,81 @@
+.swipe {
+    width: min(100%, 540px);
+    margin: 30px auto 0;
+    padding: 32px;
+    border-radius: 42px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(219, 234, 254, 0.9);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(16px);
+}
+
+.swipe__actions {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 26px;
+}
+
+.swipe__button {
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--color-light);
+    box-shadow: var(--shadow-soft);
+    font-size: 1.65rem;
+    font-weight: 900;
+    transition: 0.2s ease;
+}
+
+    .swipe__button:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: var(--shadow-card);
+    }
+
+.swipe__button--skip {
+    color: #ef4444;
+}
+
+.swipe__button--like {
+    color: var(--color-primary);
+}
+
+.swipe__counter {
+    margin-top: 14px;
+    margin-bottom: 0;
+    text-align: center;
+    color: var(--color-muted);
+    font-weight: 800;
+}
+
+.event-card {
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    will-change: transform, opacity;
+}
+
+.event-card--swipe-left {
+    transform: translateX(-140px) rotate(-10deg);
+    opacity: 0;
+}
+
+.event-card--swipe-right {
+    transform: translateX(140px) rotate(10deg);
+    opacity: 0;
+}
+
+.event-card--enter {
+    animation: cardEnter 0.28s ease;
+}
+
+@keyframes cardEnter {
+    from {
+        transform: translateY(18px) scale(0.96);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}

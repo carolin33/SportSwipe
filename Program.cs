@@ -25,6 +25,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Test comment
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
