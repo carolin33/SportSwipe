@@ -48,3 +48,34 @@
     color: var(--color-muted);
     font-weight: 800;
 }
+
+.event-card {
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    will-change: transform, opacity;
+}
+
+.event-card--swipe-left {
+    transform: translateX(-140px) rotate(-10deg);
+    opacity: 0;
+}
+
+.event-card--swipe-right {
+    transform: translateX(140px) rotate(10deg);
+    opacity: 0;
+}
+
+.event-card--enter {
+    animation: cardEnter 0.28s ease;
+}
+
+@keyframes cardEnter {
+    from {
+        transform: translateY(18px) scale(0.96);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}

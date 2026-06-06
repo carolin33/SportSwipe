@@ -1,14 +1,18 @@
 let currentEventIndex = 0;
 let visibleEvents = [];
+let isAnimating = false;
 
 function renderCurrentEvent() {
+    const eventCard = document.getElementById("eventCard");
     const event = visibleEvents[currentEventIndex];
 
+    eventCard.classList.remove("event-card--swipe-left", "event-card--swipe-right", "event-card--enter");
+
     if (!event) {
-        document.getElementById("eventCard").innerHTML = `
+        eventCard.innerHTML = `
             <div class="event-card__body">
-                <h3 class="event-card__title">Brak kolejnych wydarzeñ</h3>
-                <p class="event-card__description">Zmieñ filtry albo wróæ póŸniej.</p>
+                <h3 class="event-card__title">Brak kolejnych wydarzeÅ„</h3>
+                <p class="event-card__description">ZmieÅ„ filtry albo wrÃ³Ä‡ pÃ³Åºniej.</p>
             </div>
         `;
 
@@ -16,23 +20,64 @@ function renderCurrentEvent() {
         return;
     }
 
-    document.getElementById("eventName").textContent = event.name;
-    document.getElementById("eventSportType").textContent = event.sportType;
-    document.getElementById("eventMeta").textContent = `${event.city} - ${event.date}`;
-    document.getElementById("eventDescription").textContent = event.description;
-    document.getElementById("eventDifficulty").textContent = event.difficulty;
-    document.getElementById("eventPrice").textContent = event.price;
+    eventCard.innerHTML = `
+        <div class="event-card__image">
+            <span class="event-card__badge" id="eventSportType">${event.sportType}</span>
+        </div>
+
+        <div class="event-card__body">
+            <h3 class="event-card__title" id="eventName">${event.name}</h3>
+            <p class="event-card__meta" id="eventMeta">${event.city} - ${event.date}</p>
+
+            <p class="event-card__description" id="eventDescription">
+                ${event.description}
+            </p>
+
+            <div class="event-card__details">
+                <span id="eventDifficulty">${event.difficulty}</span>
+                <span id="eventPrice">${event.price}</span>
+            </div>
+        </div>
+    `;
+
     document.getElementById("eventCounter").textContent = `${currentEventIndex + 1} / ${visibleEvents.length}`;
+
+    requestAnimationFrame(() => {
+        eventCard.classList.add("event-card--enter");
+    });
 }
 
-function showNextEvent() {
-    currentEventIndex += 1;
-
-    if (currentEventIndex >= visibleEvents.length) {
-        currentEventIndex = visibleEvents.length;
+function showNextEvent(direction) {
+    if (isAnimating) {
+        return;
     }
 
-    renderCurrentEvent();
+    const eventCard = document.getElementById("eventCard");
+
+    if (!visibleEvents[currentEventIndex]) {
+        return;
+    }
+
+    isAnimating = true;
+
+    if (direction === "left") {
+        eventCard.classList.add("event-card--swipe-left");
+    }
+
+    if (direction === "right") {
+        eventCard.classList.add("event-card--swipe-right");
+    }
+
+    setTimeout(() => {
+        currentEventIndex += 1;
+
+        if (currentEventIndex >= visibleEvents.length) {
+            currentEventIndex = visibleEvents.length;
+        }
+
+        renderCurrentEvent();
+        isAnimating = false;
+    }, 350);
 }
 
 function initSwipe() {
@@ -46,8 +91,13 @@ function initSwipe() {
         return;
     }
 
-    likeButton.addEventListener("click", showNextEvent);
-    skipButton.addEventListener("click", showNextEvent);
+    likeButton.addEventListener("click", () => {
+        showNextEvent("right");
+    });
+
+    skipButton.addEventListener("click", () => {
+        showNextEvent("left");
+    });
 
     renderCurrentEvent();
 }
