@@ -37,7 +37,7 @@ namespace SportSwipe.Controllers
         [HttpPost]
         public async Task<IActionResult> Logout() {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("Admin","Login");
+            return RedirectToAction("Login", "AdminLogin");
         }
     }
 }
