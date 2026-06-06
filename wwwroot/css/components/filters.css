@@ -1,0 +1,25 @@
+.filters {
+    width: min(100%, 800px);
+    margin: 0 auto 26px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filters__select {
+    min-width: 190px;
+    padding: 13px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-navy);
+    font-weight: 750;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    outline: none;
+}
+
+    .filters__select:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }

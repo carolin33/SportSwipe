@@ -1,0 +1,11 @@
+.footer {
+    padding: 24px;
+    background: var(--color-navy);
+    color: #cbd5e1;
+    text-align: center;
+    border-top: none !important;
+}
+
+    .footer a {
+        color: var(--color-primary-light);
+    }
