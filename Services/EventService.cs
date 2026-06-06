@@ -12,7 +12,7 @@ namespace SportSwipe.Services
         {
             contextTemp = context;
         }
-        public async Task<Event?> GetEventByID(int id)
+        public async Task<Event?> GetEventByIdAsync(int id)
         {
             return await contextTemp.Events.FindAsync(id);
         }
