@@ -1,5 +1,6 @@
 let currentEventIndex = 0;
 let visibleEvents = [];
+let savedEvents = [];
 let isAnimating = false;
 
 function renderCurrentEvent() {
@@ -47,6 +48,63 @@ function renderCurrentEvent() {
     });
 }
 
+function renderSavedEvents() {
+    const savedEventsList = document.getElementById("savedEventsList");
+    const savedEventsEmpty = document.getElementById("savedEventsEmpty");
+
+    if (!savedEventsList || !savedEventsEmpty) {
+        return;
+    }
+
+    if (savedEvents.length === 0) {
+        savedEventsEmpty.style.display = "block";
+        return;
+    }
+
+    savedEventsEmpty.style.display = "none";
+
+    const savedCards = savedEvents
+        .map((event) => {
+            return `
+                <article class="saved-event-card">
+                    <div>
+                        <span class="saved-event-card__type">${event.sportType}</span>
+                        <h3>${event.name}</h3>
+                        <p>${event.city} - ${event.date}</p>
+                    </div>
+
+                    <div class="saved-event-card__meta">
+                        <span>${event.difficulty}</span>
+                        <span>${event.price}</span>
+                    </div>
+                </article>
+            `;
+        })
+        .join("");
+
+    savedEventsList.innerHTML = `
+        <p class="saved-events__empty" id="savedEventsEmpty" style="display: none;">
+            Nie masz jeszcze zapisanych wydarzeń.
+        </p>
+        ${savedCards}
+    `;
+}
+
+function saveCurrentEvent() {
+    const event = visibleEvents[currentEventIndex];
+
+    if (!event) {
+        return;
+    }
+
+    const alreadySaved = savedEvents.some((savedEvent) => savedEvent.name === event.name);
+
+    if (!alreadySaved) {
+        savedEvents.push(event);
+        renderSavedEvents();
+    }
+}
+
 function showNextEvent(direction) {
     if (isAnimating) {
         return;
@@ -92,6 +150,7 @@ function initSwipe() {
     }
 
     likeButton.addEventListener("click", () => {
+        saveCurrentEvent();
         showNextEvent("right");
     });
 
@@ -100,4 +159,5 @@ function initSwipe() {
     });
 
     renderCurrentEvent();
+    renderSavedEvents();
 }
