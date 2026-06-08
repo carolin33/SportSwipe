@@ -76,4 +76,17 @@
     .filters__select {
         width: 100%;
     }
+
+    .saved-event-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .saved-event-card__meta {
+        justify-content: flex-start;
+    }
+
+    .sport-ticker {
+        display: none;
+    }
 }

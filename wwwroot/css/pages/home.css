@@ -170,3 +170,145 @@
     margin: 0 auto;
     text-align: center;
 }
+
+.saved-events {
+    width: min(100%, 820px);
+    margin: 34px auto 0;
+    display: grid;
+    gap: 16px;
+}
+
+.saved-events__empty {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-muted);
+    background: var(--color-background-blue);
+    font-weight: 700;
+}
+
+.saved-event-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+    text-align: left;
+}
+
+.saved-event-card__type {
+    display: inline-flex;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(37, 99, 235, 0.10);
+    color: var(--color-primary-dark);
+    font-size: 0.8rem;
+    font-weight: 850;
+}
+
+.saved-event-card h3 {
+    margin-bottom: 6px;
+    color: var(--color-navy);
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.saved-event-card p {
+    margin: 0;
+    color: var(--color-muted);
+    font-weight: 650;
+}
+
+.saved-event-card__meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+ .saved-event-card__meta span {
+        padding: 8px 12px;
+        border-radius: var(--radius-full);
+        background: #eff6ff;
+        color: var(--color-primary-dark);
+        font-size: 0.85rem;
+        font-weight: 800;
+    }
+
+
+.find-event-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.sport-ticker {
+    position: absolute;
+    top: 40px;
+    bottom: 40px;
+    z-index: 0;
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.18;
+}
+
+.sport-ticker--left {
+    left: 26px;
+}
+
+.sport-ticker--right {
+    right: 26px;
+}
+
+.sport-ticker__track {
+    display: flex;
+    gap: 28px;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+    font-size: clamp(2.6rem, 5vw, 5.4rem);
+    font-weight: 950;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    animation: verticalTicker 34s linear infinite;
+}
+
+.sport-ticker--right .sport-ticker__track {
+    animation-direction: reverse;
+    color: var(--color-accent-dark);
+}
+
+.sport-ticker__track span::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-block: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.find-event-section__header,
+.filters,
+.swipe {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes verticalTicker {
+    from {
+        transform: translateY(18%);
+    }
+
+    to {
+        transform: translateY(-18%);
+    }
+}
