@@ -8,6 +8,8 @@ namespace SportSwipe.Controllers
 {
     public class AdminLoginController : Controller
     {
+
+
         [HttpGet]
         public IActionResult Login() {
             return View();

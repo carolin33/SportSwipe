@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Migrations/20260608160409_InitialCreate.cs
+/Migrations/AppDbContextModelSnapshot.cs
