@@ -139,7 +139,19 @@ function showNextEvent(direction) {
 }
 
 function initSwipe() {
-    visibleEvents = [...mockEvents];
+    const dataSource = window.eventsFromDatabase && window.eventsFromDatabase.length > 0
+        ? window.eventsFromDatabase : mockEvents;
+    visibleEvents = dataSource.map(event => ({
+        id: event.Id || event.id,
+        name: event.Name || event.name,
+        sportType: event.sportType || event.SportType,
+        city: event.City || event.city,
+        date: event.Date ? new Date(event.Date).toLocaleDateString() : event.date,
+        description: event.description || event.Description,
+        difficulty: event.difficulty || event.DifficultyLevel,
+        price: event.Price ? `${event.Price} zł` : event.price
+    }));
+         
     currentEventIndex = 0;
 
     const likeButton = document.getElementById("likeButton");
