@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SportSwipe.Data;
 using SportSwipe.Services;
+using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.AspNetCore.Authentication.Cookies;
 

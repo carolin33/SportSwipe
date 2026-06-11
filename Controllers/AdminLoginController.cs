@@ -3,18 +3,19 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using SportSwipe.Models;
 using System.Security.Claims;
-
+using Microsoft.AspNetCore.Authorization;
 namespace SportSwipe.Controllers
 {
     public class AdminLoginController : Controller
     {
 
-
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult Login() {
             return View();
         }
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IActionResult> Login(LoginViewModel model) {
             if (!ModelState.IsValid) {
                 return View(model);
@@ -37,6 +38,7 @@ namespace SportSwipe.Controllers
 
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Logout() {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login", "AdminLogin");

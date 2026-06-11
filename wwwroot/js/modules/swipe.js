@@ -1,5 +1,6 @@
 let currentEventIndex = 0;
 let visibleEvents = [];
+let allMappedEvents = [];
 let savedEvents = [];
 let isAnimating = false;
 
@@ -16,7 +17,6 @@ function renderCurrentEvent() {
                 <p class="event-card__description">Zmień filtry albo wróć później.</p>
             </div>
         `;
-
         document.getElementById("eventCounter").textContent = "0 / 0";
         return;
     }
@@ -25,15 +25,12 @@ function renderCurrentEvent() {
         <div class="event-card__image">
             <span class="event-card__badge" id="eventSportType">${event.sportType}</span>
         </div>
-
         <div class="event-card__body">
             <h3 class="event-card__title" id="eventName">${event.name}</h3>
             <p class="event-card__meta" id="eventMeta">${event.city} - ${event.date}</p>
-
             <p class="event-card__description" id="eventDescription">
                 ${event.description}
             </p>
-
             <div class="event-card__details">
                 <span id="eventDifficulty">${event.difficulty}</span>
                 <span id="eventPrice">${event.price}</span>
@@ -52,9 +49,7 @@ function renderSavedEvents() {
     const savedEventsList = document.getElementById("savedEventsList");
     const savedEventsEmpty = document.getElementById("savedEventsEmpty");
 
-    if (!savedEventsList || !savedEventsEmpty) {
-        return;
-    }
+    if (!savedEventsList || !savedEventsEmpty) return;
 
     if (savedEvents.length === 0) {
         savedEventsEmpty.style.display = "block";
@@ -72,15 +67,13 @@ function renderSavedEvents() {
                         <h3>${event.name}</h3>
                         <p>${event.city} - ${event.date}</p>
                     </div>
-
                     <div class="saved-event-card__meta">
                         <span>${event.difficulty}</span>
                         <span>${event.price}</span>
                     </div>
                 </article>
             `;
-        })
-        .join("");
+        }).join("");
 
     savedEventsList.innerHTML = `
         <p class="saved-events__empty" id="savedEventsEmpty" style="display: none;">
@@ -92,13 +85,9 @@ function renderSavedEvents() {
 
 function saveCurrentEvent() {
     const event = visibleEvents[currentEventIndex];
-
-    if (!event) {
-        return;
-    }
+    if (!event) return;
 
     const alreadySaved = savedEvents.some((savedEvent) => savedEvent.name === event.name);
-
     if (!alreadySaved) {
         savedEvents.push(event);
         renderSavedEvents();
@@ -106,70 +95,96 @@ function saveCurrentEvent() {
 }
 
 function showNextEvent(direction) {
-    if (isAnimating) {
-        return;
-    }
-
-    const eventCard = document.getElementById("eventCard");
-
-    if (!visibleEvents[currentEventIndex]) {
-        return;
-    }
+    if (isAnimating || !visibleEvents[currentEventIndex]) return;
 
     isAnimating = true;
+    const eventCard = document.getElementById("eventCard");
 
-    if (direction === "left") {
-        eventCard.classList.add("event-card--swipe-left");
-    }
-
-    if (direction === "right") {
-        eventCard.classList.add("event-card--swipe-right");
-    }
+    if (direction === "left") eventCard.classList.add("event-card--swipe-left");
+    if (direction === "right") eventCard.classList.add("event-card--swipe-right");
 
     setTimeout(() => {
         currentEventIndex += 1;
-
         if (currentEventIndex >= visibleEvents.length) {
             currentEventIndex = visibleEvents.length;
         }
-
         renderCurrentEvent();
         isAnimating = false;
     }, 350);
 }
 
+function initDynamicFilters() {
+    const sportSelect = document.getElementById("sportTypeFilter");
+    const citySelect = document.getElementById("cityFilter");
+    const difficultySelect = document.getElementById("difficultyFilter");
+
+    if (!sportSelect || !citySelect || !difficultySelect) return;
+
+    const uniqueSports = [...new Set(allMappedEvents.map(e => e.sportType))].filter(Boolean);
+    const uniqueCities = [...new Set(allMappedEvents.map(e => e.city))].filter(Boolean);
+    const uniqueDiffs = [...new Set(allMappedEvents.map(e => e.difficulty))].filter(Boolean);
+
+    sportSelect.innerHTML = `<option value="">Rodzaj wydarzenia</option>` +
+        uniqueSports.map(s => `<option value="${s}">${s}</option>`).join('');
+
+    citySelect.innerHTML = `<option value="">Lokalizacja</option>` +
+        uniqueCities.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    difficultySelect.innerHTML = `<option value="">Poziom trudności</option>` +
+        uniqueDiffs.map(d => `<option value="${d}">${d}</option>`).join('');
+
+    const applyFilters = () => {
+        visibleEvents = allMappedEvents.filter(e => {
+            const matchSport = !sportSelect.value || e.sportType === sportSelect.value;
+            const matchCity = !citySelect.value || e.city === citySelect.value;
+            const matchDiff = !difficultySelect.value || e.difficulty === difficultySelect.value;
+            return matchSport && matchCity && matchDiff;
+        });
+
+        currentEventIndex = 0;
+        renderCurrentEvent();
+    };
+
+    sportSelect.addEventListener("change", applyFilters);
+    citySelect.addEventListener("change", applyFilters);
+    difficultySelect.addEventListener("change", applyFilters);
+}
+
 function initSwipe() {
-    const dataSource = window.eventsFromDatabase && window.eventsFromDatabase.length > 0
-        ? window.eventsFromDatabase : mockEvents;
-    visibleEvents = dataSource.map(event => ({
+    const rawData = window.eventsFromDatabase && window.eventsFromDatabase.length > 0
+        ? window.eventsFromDatabase
+        : (typeof mockEvents !== 'undefined' ? mockEvents : []);
+
+    allMappedEvents = rawData.map(event => ({
         id: event.Id || event.id,
         name: event.Name || event.name,
-        sportType: event.sportType || event.SportType,
+        sportType: event.SportType || event.sportType,
         city: event.City || event.city,
         date: event.Date ? new Date(event.Date).toLocaleDateString() : event.date,
-        description: event.description || event.Description,
-        difficulty: event.difficulty || event.DifficultyLevel,
+        description: event.Description || event.description,
+        difficulty: event.DifficultyLevel || event.difficulty,
         price: event.Price ? `${event.Price} zł` : event.price
     }));
-         
+
+    visibleEvents = [...allMappedEvents];
     currentEventIndex = 0;
 
     const likeButton = document.getElementById("likeButton");
     const skipButton = document.getElementById("skipButton");
 
-    if (!likeButton || !skipButton) {
-        return;
+    if (likeButton && skipButton) {
+        likeButton.onclick = () => {
+            saveCurrentEvent();
+            showNextEvent("right");
+        };
+        skipButton.onclick = () => {
+            showNextEvent("left");
+        };
     }
 
-    likeButton.addEventListener("click", () => {
-        saveCurrentEvent();
-        showNextEvent("right");
-    });
-
-    skipButton.addEventListener("click", () => {
-        showNextEvent("left");
-    });
-
+    initDynamicFilters();
     renderCurrentEvent();
     renderSavedEvents();
 }
+
+document.addEventListener("DOMContentLoaded", initSwipe);

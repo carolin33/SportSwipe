@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace SportSwipe.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         public IActionResult Index()
