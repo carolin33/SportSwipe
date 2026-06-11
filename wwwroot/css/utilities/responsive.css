@@ -1,0 +1,92 @@
+@media (max-width: 900px) {
+    .home-hero__container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .home-hero__description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-hero__actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-navbar__toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .site-navbar__container {
+        flex-wrap: wrap;
+        min-height: 68px;
+    }
+
+    .site-navbar__menu {
+        width: 100%;
+    }
+
+    .site-navbar__links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 0 18px;
+    }
+
+    .site-navbar__link {
+        justify-content: center;
+    }
+
+    .home-hero {
+        min-height: auto;
+        padding: 56px 18px;
+    }
+
+    .find-event-section,
+    .saved-section,
+    .contact-section {
+        padding: 56px 18px 76px;
+    }
+
+    .preview-phone__card {
+        min-height: 340px;
+    }
+
+    .swipe {
+        padding: 20px;
+        border-radius: 30px;
+    }
+
+    .event-card__image {
+        min-height: 190px;
+    }
+
+    .event-card__body {
+        padding: 22px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters__select {
+        width: 100%;
+    }
+
+    .saved-event-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .saved-event-card__meta {
+        justify-content: flex-start;
+    }
+
+    .sport-ticker {
+        display: none;
+    }
+}

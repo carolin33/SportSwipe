@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SportSwipe</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SportSwipe.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="site-navbar">
+            <div class="site-navbar__container">
+                <a class="site-navbar__brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="site-navbar__logo">S</span>
+                    SportSwipe
+                </a>
+
+                <button class="site-navbar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Otwórz menu">
+                    ☰
+                </button>
+
+                <div class="collapse site-navbar__menu" id="mainNavbar">
+                    <ul class="site-navbar__links">
+                        <li>
+                            <a href="#about" class="site-navbar__link">O nas</a>
+                        </li>
+                        <li>
+                            <a href="#find-event" class="site-navbar__link">Znajdź wydarzenie</a>
+                        </li>
+                        <li>
+                            <a href="#saved" class="site-navbar__link">Zapisane</a>
+                        </li>
+                        <li>
+                            <a href="#contact" class="site-navbar__link">Kontakt</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - SportSwipe - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/data/mock-events.js" asp-append-version="true"></script>
+    <script src="~/js/modules/swipe.js" asp-append-version="true"></script>
+    <script src="~/js/modules/filters.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
