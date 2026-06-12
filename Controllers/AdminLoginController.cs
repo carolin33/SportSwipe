@@ -1,13 +1,22 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using SportSwipe.Data;
 using SportSwipe.Models;
 using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
 namespace SportSwipe.Controllers
 {
     public class AdminLoginController : Controller
     {
+        private readonly AppDbContext _context;
+
+        public AdminLoginController(AppDbContext context)
+        {
+            _context = context;
+        }
+
 
         [HttpGet]
         [AllowAnonymous]
@@ -20,17 +29,23 @@ namespace SportSwipe.Controllers
             if (!ModelState.IsValid) {
                 return View(model);
             }
-            if (model.Username == "admin" && model.Password == "CiezkieHaslo") {
-                var claims = new List<Claim>
+            var userFromDb = _context.Users.FirstOrDefault(u => u.UserName == model.Username);
+            if (userFromDb != null)
+            {
+                var hasher = new PasswordHasher<User>();
+                var result = hasher.VerifyHashedPassword(null, userFromDb.PasswordHash, model.Password);
+                if (result == PasswordVerificationResult.Success)
                 {
-                    new Claim(ClaimTypes.Name, model.Username),
-                    new Claim(ClaimTypes.Role, "Admin")
-                };
-                var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claimsPrincipal);
+                    var claims = new List<Claim>
+                         {new Claim(ClaimTypes.Name, userFromDb.UserName),
+                         new Claim(ClaimTypes.Role, userFromDb.Role)};
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
 
-                return RedirectToAction("Index", "Admin");
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claimsPrincipal);
+
+                    return RedirectToAction("Index", "Admin");
+                }
             }
             ModelState.AddModelError(string.Empty, "Nieprawidłowa nazwa użytkownika lub hasło.");
             return View(model);

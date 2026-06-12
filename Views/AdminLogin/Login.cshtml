@@ -7,7 +7,7 @@
     <div class="card shadow-lg" style="width: 100%; max-width: 400px;">
         <div class="card-body p-4">
             <h2 class="text-center mb-4">Panel Logowania</h2>
-
+            <div asp-validation-summary="ModelOnly" class="text-danger text-center fw-bold mb-3"></div>
             <form asp-action="Login" method="post">
                 <div class="mb-2">
                     <label asp-for="Username" class="form-label">Login</label>

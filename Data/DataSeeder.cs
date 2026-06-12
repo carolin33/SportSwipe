@@ -1,12 +1,28 @@
 ﻿using Bogus;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using SportSwipe.Models;
-
 namespace SportSwipe.Data
 {
     public class DataSeeder
     {
         public static void Seed(AppDbContext context)
         {
+            if (!context.Users.Any(u => u.Role == "Admin"))
+            {
+                var hasher = new PasswordHasher<User>();
+                var adminUser = new User
+                {
+                    UserName = "Admin",
+                    Email = "admin@sportswipe.pl",
+                    Role = "Admin",
+                    PasswordHash = hasher.HashPassword(null, "bardzoCiezkieHaslo")
+                };
+
+                context.Users.Add(adminUser);
+                context.SaveChanges();
+            }
+
             if (context.Events.Any()) return;
             var categories = new List<Category>
             {
