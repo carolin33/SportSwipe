@@ -10,4 +10,7 @@
     if (typeof initSubmitEventForm === "function") {
         initSubmitEventForm();
     }
+    if (typeof initActiveNavigation === "function") {
+        initActiveNavigation();
+    }
 });
