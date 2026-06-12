@@ -25,7 +25,7 @@ public class HomeController : Controller
 
         // Content Control 
         var homeHeroDescription = _context.PageContents.FirstOrDefault(p => p.SectionName == "Hero - Opis");
-        ViewData["homeHeroDescription"] = homeHeroDescription?.Content ?? "Przegl¹daj maratony, triathlony, HYROX, biegi górskie, zawody rowerowe i inne wydarzenia sportowe w jednym miejscu.";
+        ViewData["homeHeroDescription"] = homeHeroDescription?.Content ?? "Przegladaj maratony, triathlony, HYROX, biegi gorskie, zawody rowerowe i inne wydarzenia sportowe w jednym miejscu.";
 
         return View(events);
     }

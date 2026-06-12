@@ -42,6 +42,11 @@ namespace SportSwipe.Controllers
         public IActionResult Edit(Event modifEvent, IFormFile? ImageFile) {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
+            string imageFolder = Path.Combine(_env.WebRootPath, "images");
+            if (!Directory.Exists(imageFolder))
+            {
+                Directory.CreateDirectory(imageFolder);
+            }
             if (ImageFile != null && ImageFile.Length > 0)
             {
                 var oldImage = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
@@ -124,6 +129,11 @@ namespace SportSwipe.Controllers
         {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
+            string imageFolder = Path.Combine(_env.WebRootPath, "images");
+            if (!Directory.Exists(imageFolder))
+            {
+                Directory.CreateDirectory(imageFolder);
+            }
             if (ImageFile != null && ImageFile.Length > 0)
 
             {
