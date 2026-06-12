@@ -70,8 +70,11 @@ namespace SportSwipe.Controllers
         public IActionResult DeleteConfirmed(int? id)
         {
             var contentToDelete = _context.PageContents.FirstOrDefault(e => e.Id == id);
-            _context.PageContents.Remove(contentToDelete);
-            _context.SaveChanges();
+            if (contentToDelete != null)
+            {
+                _context.PageContents.Remove(contentToDelete);
+                _context.SaveChanges();
+            }
             return RedirectToAction(nameof(Index));
         }
 

@@ -18,7 +18,7 @@
 
     <div class="mb-3">
         <label asp-for="Content" class="form-label">Zawartosc</label>
-        <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+        <textarea asp-for="Content" id="myEditor" class="form-control" rows="8"></textarea>
         <span asp-validation-for="Content" class="text-danger"></span>
     </div>
 
@@ -28,3 +28,14 @@
     </div>
 </form>
 
+@section Scripts {
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#myEditor'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+}

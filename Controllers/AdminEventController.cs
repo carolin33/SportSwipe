@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using SportSwipe.Data;
 using SportSwipe.Models;
 
@@ -11,9 +13,12 @@ namespace SportSwipe.Controllers
     public class AdminEventController : Controller
     {
         private readonly AppDbContext _context;
-        public AdminEventController(AppDbContext context) {
+        private readonly IWebHostEnvironment _env;
+        public AdminEventController(AppDbContext context,IWebHostEnvironment env) {
+            _env = env;
             _context = context;
         }
+
         public IActionResult Index(string searchString)
         {
             ViewData["CurrentFilter"] = searchString;
@@ -34,15 +39,50 @@ namespace SportSwipe.Controllers
         }
         [HttpPost]
 
-        public IActionResult Edit(Event modifEvent) {
+        public IActionResult Edit(Event modifEvent, IFormFile? ImageFile) {
             ModelState.Remove("Category");
-            if (ModelState.IsValid) {
+            ModelState.Remove("ImageUrl");
+            if (ImageFile != null && ImageFile.Length > 0)
+            {
+                var oldImage = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
+
+                if (oldImage != null && !string.IsNullOrEmpty(oldImage.ImageUrl))
+                {
+                    string oldPath = Path.Combine(_env.WebRootPath, oldImage.ImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(oldPath))
+                    {
+                        System.IO.File.Delete(oldPath);
+                    }
+                }
+
+                string nameRandom = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
+                string filePath = Path.Combine(_env.WebRootPath, "images", nameRandom);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    ImageFile.CopyTo(fileStream);
+                }
+                modifEvent.ImageUrl = "/images/" + nameRandom;
+            }
+            else
+            {
+                var stareWydarzenie = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
+                if (stareWydarzenie != null)
+                {
+                    modifEvent.ImageUrl = stareWydarzenie.ImageUrl;
+                }
+            }
+
+            if (ModelState.IsValid)
+            {
                 _context.Events.Update(modifEvent);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
+
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
             return View(modifEvent);
+
         }
 
         [HttpGet]
@@ -55,8 +95,20 @@ namespace SportSwipe.Controllers
         [ActionName("Delete")]
         public IActionResult DeleteConfirmed(int? id) {
             var eventToDelete = _context.Events.FirstOrDefault(e => e.Id == id);
-            _context.Events.Remove(eventToDelete);
-            _context.SaveChanges();
+            if (eventToDelete != null)
+            {
+                if (!string.IsNullOrEmpty(eventToDelete.ImageUrl))
+                {
+                    string filePath = Path.Combine(_env.WebRootPath, eventToDelete.ImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(filePath))
+                    {
+                        System.IO.File.Delete(filePath);
+                    }
+                }
+
+                _context.Events.Remove(eventToDelete);
+                _context.SaveChanges();
+            }
             return RedirectToAction(nameof(Index));
         }
 
@@ -68,9 +120,23 @@ namespace SportSwipe.Controllers
 
         [HttpPost]
 
-        public IActionResult Create(Event newEvent)
+        public IActionResult Create(Event newEvent, IFormFile? ImageFile)
         {
             ModelState.Remove("Category");
+            ModelState.Remove("ImageUrl");
+            if (ImageFile != null && ImageFile.Length > 0)
+
+            {
+                string nameRandom = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
+                string filePath = Path.Combine(_env.WebRootPath, "images", nameRandom);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    ImageFile.CopyTo(fileStream);
+                }
+                newEvent.ImageUrl = "/images/" + nameRandom;
+            }
+
             if (ModelState.IsValid)
             {
                 _context.Events.Add(newEvent);

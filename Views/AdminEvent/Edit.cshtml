@@ -1,5 +1,5 @@
 ﻿@model SportSwipe.Models.Event
-<form method="post" asp-action="Edit" style="max-width: 600px;">
+<form method="post" asp-action="Edit" enctype="multipart/form-data"  style="max-width: 600px;">
     <input type="hidden" asp-for="Id" />
 
     <div class="mb-3">
@@ -53,9 +53,9 @@
     </div>
 
     <div class="mb-3">
-        <label asp-for="ImageUrl" class="form-label">Zdjęcie (link)</label>
-        <input asp-for="ImageUrl" class="form-control" />
-        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        <label class="form-label">Wstaw zdjęcie</label>
+        <p>Aktualne: @Model.ImageUrl</p>
+        <input name="ImageFile" type="file" accept="image/*" class="form-control" />
     </div>
 
     <div class="mb-3">
