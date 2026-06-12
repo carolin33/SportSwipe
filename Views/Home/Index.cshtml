@@ -3,7 +3,7 @@
     ViewData["Title"] = "Znajdź wydarzenie sportowe";
 }
 
-<section class="home-hero" id="about">
+<section class="home-hero" id="home">
     <div class="home-hero__container">
         <div class="home-hero__content">
             <span class="home-hero__eyebrow">SportSwipe</span>
@@ -129,6 +129,82 @@
     </div>
 </section>
 
+<section class="submit-event-section" id="submit-event">
+    <div class="submit-event-section__container">
+        <div class="submit-event-section__content">
+            <span class="section-label">Zgłoszenie wydarzenia</span>
+            <h2>Dodaj swoje wydarzenie sportowe</h2>
+            <p>
+                Znasz ciekawy bieg, triathlon, zawody rowerowe albo wydarzenie fitness?
+                Wypełnij formularz, a zgłoszenie trafi do administratora do weryfikacji.
+            </p>
+        </div>
+
+        <form class="submit-event-form" id="submitEventForm">
+            <div class="submit-event-form__grid">
+                <div class="form-field">
+                    <label for="submittedEventName">Nazwa wydarzenia</label>
+                    <input type="text" id="submittedEventName" name="name" placeholder="Np. Bieg Niepodległości" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="submittedSportType">Rodzaj wydarzenia</label>
+                    <select id="submittedSportType" name="sportType" required>
+                        <option value="">Wybierz rodzaj</option>
+                        <option value="Bieg">Bieg</option>
+                        <option value="Maraton">Maraton</option>
+                        <option value="Triathlon">Triathlon</option>
+                        <option value="HYROX">HYROX</option>
+                        <option value="Rower">Rower</option>
+                        <option value="Fitness">Fitness</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="submittedCity">Miasto</label>
+                    <input type="text" id="submittedCity" name="city" placeholder="Np. Kraków" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="submittedDate">Data wydarzenia</label>
+                    <input type="date" id="submittedDate" name="date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="submittedDifficulty">Poziom trudności</label>
+                    <select id="submittedDifficulty" name="difficulty" required>
+                        <option value="">Wybierz poziom</option>
+                        <option value="Łatwy">Łatwy</option>
+                        <option value="Średni">Średni</option>
+                        <option value="Trudny">Trudny</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="submittedPrice">Cena</label>
+                    <input type="text" id="submittedPrice" name="price" placeholder="Np. 120 zł" required>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="submittedDescription">Opis wydarzenia</label>
+                <textarea id="submittedDescription" name="description" rows="5" placeholder="Krótko opisz wydarzenie, poziom trudności, trasę albo zasady udziału." required></textarea>
+            </div>
+
+            <div class="form-field">
+                <label for="submittedLink">Link do zapisów</label>
+                <input type="url" id="submittedLink" name="registrationLink" placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn btn--primary submit-event-form__button">
+                Wyślij do weryfikacji
+            </button>
+
+            
+        </form>
+    </div>
+</section>
+
 <section class="saved-section" id="saved">
     <div class="saved-section__container">
         <span class="section-label">Zapisane</span>
@@ -144,6 +220,74 @@
         </div>
     </div>
 </section>
+<section class="about-section" id="about">
+    <div class="about-section__container">
+        <div>
+            <span class="section-label">O nas</span>
+            <h2>SportSwipe powstał z połączenia technologii, sportu i potrzeby prostszego wyszukiwania wydarzeń</h2>
+        </div>
+
+        <div class="about-section__content">
+            <p>
+                Jesteśmy studentami kierunku Informatyka i Ekonometria, którzy interesują się nowymi technologiami,
+                analizą danych oraz aktywnym stylem życia. Podczas szukania wydarzeń sportowych zauważyliśmy,
+                że informacje o biegach, triathlonach, zawodach rowerowych czy wydarzeniach fitness są często
+                rozproszone po wielu różnych stronach.
+            </p>
+
+            <p>
+                SportSwipe powstał jako odpowiedź na ten problem. Chcieliśmy stworzyć aplikację, która pozwala
+                szybko i intuicyjnie przeglądać wydarzenia sportowe w jednym miejscu — w formie kart inspirowanych
+                mechanizmem swipe.
+            </p>
+
+            <p>
+                Projekt tworzą Kuba, Filip, Karolina i Weronika. Każda osoba odpowiada za inną część aplikacji,
+                między innymi frontend, backend, panel administracyjny, bazę danych oraz dokumentację.
+            </p>
+
+            
+        </div>
+    </div>
+</section>
+
+<section class="privacy-section" id="privacy">
+    <div class="privacy-section__container">
+        <span class="section-label">Prywatność</span>
+        <h2>Polityka prywatności</h2>
+        <p>
+            Ta sekcja stanowi miejsce na finalną treść polityki prywatności aplikacji SportSwipe.
+            Aktualnie ma charakter informacyjny i projektowy.
+        </p>
+
+        <div class="privacy-list">
+            <article>
+                <h3>Dane z formularza</h3>
+                <p>
+                    Informacje podane w formularzu zgłoszenia wydarzenia są wykorzystywane wyłącznie
+                    w celu obsługi przesłanego zgłoszenia.
+                </p>
+            </article>
+
+            <article>
+                <h3>Zakres danych</h3>
+                <p>
+                    Formularz może obejmować podstawowe informacje o wydarzeniu, takie jak nazwa, miasto,
+                    data, opis, cena oraz link do zapisów.
+                </p>
+            </article>
+
+            <article>
+                <h3>Wersja projektowa</h3>
+                <p>
+                    Aktualna treść ma charakter demonstracyjny i może zostać zastąpiona finalną wersją
+                    polityki prywatności przygotowaną dla gotowej aplikacji.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
 
 <section class="contact-section" id="contact">
     <div class="contact-section__container">
@@ -151,6 +295,21 @@
         <p>Aplikacja webowa do wyszukiwania wydarzeń sportowych.</p>
     </div>
 </section>
+
+<div class="submission-toast" id="submissionToast" role="status" aria-live="polite">
+    <button class="submission-toast__close" id="submissionToastClose" type="button" aria-label="Zamknij komunikat">
+        ×
+    </button> 
+
+    <div class="submission-toast__icon">
+        ✓
+    </div>
+
+    <div>
+        <h3>Dziękujemy!</h3>
+        <p>Twoje wydarzenie zostało wysłane do weryfikacji administratora.</p>
+    </div>
+</div>
 <script>
     var dbEventsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
     window.eventsFromDatabase = dbEventsData;
