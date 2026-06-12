@@ -76,3 +76,14 @@
     border-radius: 14px;
     font-size: 1.2rem;
 }
+.site-navbar__link--highlight {
+    background: var(--gradient-primary);
+    color: var(--color-light);
+    box-shadow: var(--shadow-blue);
+}
+
+.site-navbar__link--highlight:hover {
+        color: var(--color-light);
+        transform: translateY(-2px);
+        background: var(--gradient-primary);
+    }
