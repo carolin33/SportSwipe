@@ -1,0 +1,27 @@
+﻿@model SportSwipe.Models.PageContent
+
+<form method="post" asp-action="Create" style="max-width: 600px;">
+    <div class="mb-3">
+        <label asp-for="SectionName" class="form-label">Nazwa Sekcji</label>
+        <input asp-for="SectionName" class="form-control" />
+        <span asp-validation-for="SectionName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Tytuł</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Content" class="form-label">Zawartosc</label>
+        <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Dodaj</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+    </div>
+</form>
+

@@ -1,0 +1,79 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SportSwipe.Data;
+using SportSwipe.Models;
+namespace SportSwipe.Controllers
+{
+    [Authorize]
+    public class AdminContentController : Controller
+    {
+        private readonly AppDbContext _context;
+        public AdminContentController(AppDbContext context)
+        {
+            _context = context;
+        }
+        public IActionResult Index()
+        {
+            var pagecontents = _context.PageContents.ToList();
+            return View(pagecontents);
+        }
+
+        [HttpGet]
+        public IActionResult Create() {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Create(PageContent newContent)
+        {
+            if (ModelState.IsValid) {
+                _context.PageContents.Update(newContent);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            return View(newContent);
+        }
+
+
+
+        [HttpGet]
+        public IActionResult Edit(int id) {
+            var editContent = _context.PageContents.FirstOrDefault(p => p.Id == id);
+            if (editContent is null) {
+                NotFound();
+            }
+            return View(editContent);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(PageContent updatedContent)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.PageContents.Update(updatedContent);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            return View(updatedContent);
+        }
+
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var contentToDelete = _context.PageContents.FirstOrDefault(e => e.Id == id);
+            if (contentToDelete == null) return NotFound();
+            return View(contentToDelete);
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int? id)
+        {
+            var contentToDelete = _context.PageContents.FirstOrDefault(e => e.Id == id);
+            _context.PageContents.Remove(contentToDelete);
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+
+    }
+}

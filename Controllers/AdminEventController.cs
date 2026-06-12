@@ -34,15 +34,15 @@ namespace SportSwipe.Controllers
         }
         [HttpPost]
 
-        public IActionResult Edit(Event zmodyfikowaneWydarzenie) {
+        public IActionResult Edit(Event modifEvent) {
             ModelState.Remove("Category");
             if (ModelState.IsValid) {
-                _context.Events.Update(zmodyfikowaneWydarzenie);
+                _context.Events.Update(modifEvent);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", zmodyfikowaneWydarzenie.CategoryId);
-            return View(zmodyfikowaneWydarzenie);
+            ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
+            return View(modifEvent);
         }
 
         [HttpGet]
@@ -53,11 +53,38 @@ namespace SportSwipe.Controllers
         }
         [HttpPost]
         [ActionName("Delete")]
-        public IActionResult DeleteConfirmed(int id) {
-            var wydarzenieDoUsuniecia = _context.Events.FirstOrDefault(e => e.Id == id);
-            _context.Events.Remove(wydarzenieDoUsuniecia);
+        public IActionResult DeleteConfirmed(int? id) {
+            var eventToDelete = _context.Events.FirstOrDefault(e => e.Id == id);
+            _context.Events.Remove(eventToDelete);
             _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public IActionResult Create(){
+            ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name");
+            return View();
+        }
+
+        [HttpPost]
+
+        public IActionResult Create(Event newEvent)
+        {
+            ModelState.Remove("Category");
+            if (ModelState.IsValid)
+            {
+                _context.Events.Add(newEvent);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", newEvent.CategoryId);
+            return View(newEvent);
+        }
+
+
+
+
+
     }
 }

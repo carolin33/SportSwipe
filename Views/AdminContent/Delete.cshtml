@@ -1,0 +1,11 @@
+﻿@model SportSwipe.Models.PageContent
+
+<p class="fw-bold text-dark">
+    Czy na pewno chcesz usunąć:
+</p>
+<p class="fw-bold text-danger">@Model.Title ?</p>
+<form method="post" asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">USUŃ</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+</form>
