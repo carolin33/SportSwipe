@@ -237,6 +237,30 @@ function initSwipe() {
         };
     }
 
+    document.addEventListener("keydown", (event) => {
+        const activeElement = document.activeElement;
+        const isTyping =
+            activeElement &&
+            (
+                activeElement.tagName === "INPUT" ||
+                activeElement.tagName === "TEXTAREA" ||
+                activeElement.tagName === "SELECT"
+            );
+
+        if (isTyping) {
+            return;
+        }
+
+        if (event.key === "ArrowRight") {
+            saveCurrentEvent();
+            showNextEvent("right");
+        }
+
+        if (event.key === "ArrowLeft") {
+            showNextEvent("left");
+        }
+    });
+
     initDynamicFilters();
     renderCurrentEvent();
     renderSavedEvents();
