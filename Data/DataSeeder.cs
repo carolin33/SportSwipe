@@ -65,7 +65,8 @@ namespace SportSwipe.Data
                 .RuleFor(e => e.Price, f => f.Random.Decimal(0, 500))
                 .RuleFor(e => e.DifficultyLevel, f => f.PickRandom(difficulties))
                 .RuleFor(e => e.ImageUrl, f => f.Image.PicsumUrl())
-                .RuleFor(e => e.RegistrationLink, f => f.Internet.Url());
+                .RuleFor(e => e.RegistrationLink, f => f.Internet.Url())
+                .RuleFor(e => e.Approved, true);
             var events = eventFaker.Generate(50);
             context.Events.AddRange(events);
             context.SaveChanges();
