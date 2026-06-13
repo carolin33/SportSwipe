@@ -60,7 +60,7 @@ public class HomeController : Controller
             DateTime lastSubmitTime = DateTime.Parse(lastSubmitTimeStr);
             if ((DateTime.UtcNow - lastSubmitTime).TotalSeconds < 60)
             {
-                TempData["ErrorMessage"] = "Mo¿esz dodaæ tylko jedno wydarzenie na minutê. Spróbuj ponownie póŸniej.";
+                TempData["ErrorMessage"] = "MoÅ¼esz dodaÄ‡ tylko jedno wydarzenie na minutÄ™. SprÃ³buj ponownie pÃ³Åºniej.";
                 return RedirectToAction("Index");
             }
         }
@@ -83,11 +83,11 @@ public class HomeController : Controller
 
 
 
-            TempData["SuccessMessage"] = "Dziêkujemy! Wydarzenie zosta³o przekazane do weryfikacji przez administratora.";
+            TempData["SuccessMessage"] = "DziÄ™kujemy! Wydarzenie zostaÅ‚o przekazane do weryfikacji przez administratora.";
             return RedirectToAction("Index","Home",fragment: "submitEventForm");
         }
 
-        TempData["ErrorMessage"] = "Wyst¹pi³ b³¹d podczas walidacji formularza. SprawdŸ wprowadzone dane.";
+        TempData["ErrorMessage"] = "WystÄ…piÅ‚ bÅ‚Ä…d podczas walidacji formularza. SprawdÅº wprowadzone dane.";
 
         return RedirectToAction("Index", "Home", fragment: "submitEventForm");
     }
