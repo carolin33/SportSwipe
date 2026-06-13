@@ -227,6 +227,23 @@
     font-weight: 650;
 }
 
+.saved-event-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+    .saved-event-card__meta span {
+        padding: 8px 12px;
+        border-radius: var(--radius-full);
+        background: #eff6ff;
+        color: var(--color-primary-dark);
+        font-size: 0.85rem;
+        font-weight: 800;
+    }
+
 .saved-event-card button[data-saved-index],
 .saved-event-card__remove {
     width: 36px !important;
