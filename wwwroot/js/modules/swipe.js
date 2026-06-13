@@ -4,6 +4,48 @@ let allMappedEvents = [];
 let savedEvents = [];
 let isAnimating = false;
 
+function getEventImageBySportType(sportType) {
+    const normalizedSportType = (sportType || "").toLowerCase();
+
+    if (
+        normalizedSportType.includes("bieg górski") ||
+        normalizedSportType.includes("bieg gorski") ||
+        normalizedSportType.includes("trail")
+    ) {
+        return "/images/events/mountain-running.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("triathlon")
+    ) {
+        return "/images/events/triathlon.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("kolarski") ||
+        normalizedSportType.includes("rower") ||
+        normalizedSportType.includes("kolar")
+    ) {
+        return "/images/events/cycling.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("hyrox")
+    ) {
+        return "/images/events/hyrox.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("maraton") ||
+        normalizedSportType.includes("półmaraton") ||
+        normalizedSportType.includes("polmaraton") ||
+        normalizedSportType.includes("bieg")
+    ) {
+        return "/images/events/running.jpg";
+    }
+
+    return "/images/events/running.jpg";
+}
 function renderCurrentEvent() {
     const eventCard = document.getElementById("eventCard");
     const event = visibleEvents[currentEventIndex];
@@ -21,8 +63,22 @@ function renderCurrentEvent() {
         return;
     }
 
+    const imagePath = getEventImageBySportType(event.sportType);
+
     eventCard.innerHTML = `
-        <div class="event-card__image">
+        <div class="event-card__image" style="
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(15, 23, 42, 0.08) 0%,
+                    rgba(15, 23, 42, 0.38) 45%,
+                    rgba(15, 23, 42, 0.86) 100%
+                ),
+                url('${imagePath}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        ">
             <span class="event-card__badge" id="eventSportType">${event.sportType}</span>
         </div>
         <div class="event-card__body">
@@ -44,7 +100,6 @@ function renderCurrentEvent() {
         eventCard.classList.add("event-card--enter");
     });
 }
-
 function renderSavedEvents() {
     const savedEventsList = document.getElementById("savedEventsList");
     const savedEventsEmpty = document.getElementById("savedEventsEmpty");
@@ -187,4 +242,3 @@ function initSwipe() {
     renderSavedEvents();
 }
 
-document.addEventListener("DOMContentLoaded", initSwipe);
