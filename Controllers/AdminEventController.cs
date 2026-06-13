@@ -9,7 +9,7 @@ using SportSwipe.Models;
 
 namespace SportSwipe.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AdminEventController : Controller
     {
         private readonly AppDbContext _context;
