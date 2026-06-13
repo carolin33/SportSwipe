@@ -227,20 +227,46 @@
     font-weight: 650;
 }
 
-.saved-event-card__meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+.saved-event-card button[data-saved-index],
+.saved-event-card__remove {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background-color: rgba(239, 68, 68, 0.12) !important;
+    color: #ef4444 !important;
+    font-family: inherit !important;
+    font-size: 1.15rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
 }
 
- .saved-event-card__meta span {
-        padding: 8px 12px;
-        border-radius: var(--radius-full);
-        background: #eff6ff;
-        color: var(--color-primary-dark);
-        font-size: 0.85rem;
-        font-weight: 800;
+    .saved-event-card button[data-saved-index]:hover,
+    .saved-event-card__remove:hover {
+        background-color: #ef4444 !important;
+        color: #ffffff !important;
+        transform: scale(1.08);
+    }
+
+    .saved-event-card button[data-saved-index]:focus-visible,
+    .saved-event-card__remove:focus-visible {
+        outline: 3px solid rgba(239, 68, 68, 0.25) !important;
+        outline-offset: 3px;
+    }
+
+    .saved-event-card__remove i {
+        pointer-events: none;
     }
 
 
