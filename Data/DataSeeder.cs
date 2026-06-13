@@ -8,20 +8,20 @@ namespace SportSwipe.Data
     {
         public static void Seed(AppDbContext context)
         {
-            if (!context.Users.Any(u => u.Role == "Admin"))
-            {
-                var hasher = new PasswordHasher<User>();
-                var adminUser = new User
-                {
-                    UserName = "Admin",
-                    Email = "admin@sportswipe.pl",
-                    Role = "Admin",
-                    PasswordHash = hasher.HashPassword(null, "bardzoCiezkieHaslo")
-                };
+            //if (!context.Users.Any(u => u.Role == "Admin"))
+            //{
+            //    var hasher = new PasswordHasher<User>();
+            //    var adminUser = new User
+            //    {
+            //        UserName = "Admin",
+            //        Email = "admin@sportswipe.pl",
+            //        Role = "Admin",
+            //        PasswordHash = hasher.HashPassword(null, "bardzoCiezkieHaslo")
+            //    };
 
-                context.Users.Add(adminUser);
-                context.SaveChanges();
-            }
+            //    context.Users.Add(adminUser);
+            //    context.SaveChanges();
+            //}
 
             if (!context.PageContents.Any())
             {

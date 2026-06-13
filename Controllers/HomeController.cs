@@ -6,6 +6,7 @@ using SportSwipe.Data;
 using SportSwipe.Models;
 using SportSwipe.Services;
 using System.Diagnostics;
+using System.Security.Claims;
 namespace SportSwipe.Controllers;
 
 public class HomeController : Controller
@@ -26,8 +27,17 @@ public class HomeController : Controller
         var events = await _eventService.getEventsAsync(null, null, null);
 
         ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name");
+        if(User.Identity.IsAuthenticated)
+        {
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            ViewBag.SavedEvents = await _eventService.GetLikedEventsAsync(userId);
+        }
+        else
+        {
+            ViewBag.SavedEvents = new List<Event>();
+        }
 
-        return View(events);
+            return View(events);
     }
 
     public IActionResult Privacy()

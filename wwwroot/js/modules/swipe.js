@@ -105,57 +105,50 @@ function renderSavedEvents() {
 
     if (!savedEventsList) return;
 
-    if (savedEvents.length === 0) {
-        savedEventsList.innerHTML = `
-            <p class="saved-events__empty" id="savedEventsEmpty">
-                Nie masz jeszcze zapisanych wydarzeń.
-            </p>
-        `;
-        return;
+    if (savedEvents.length > 0) {
+        const emptyMessage = document.getElementById("savedEventsEmpty");
+        if (emptyMessage) {
+            emptyMessage.style.display = "none";
+        }
+        const savedCards = savedEvents
+            .map((event, index) => {
+                const regLink = event.registrationLink
+                    ? `<a href="${event.registrationLink}" target="_blank" class="btn btn--primary" style="padding: 3px 12px; font-size: 0.85rem; margin-right: auto; margin-left: 15px;">Zapisz się</a>`
+                    : '';
+
+                return `
+                    <article class="saved-event-card">
+                        <div>
+                            <span class="saved-event-card__type">${event.sportType}</span>
+                            <h3>${event.name}</h3>
+                            <p>${event.city} - ${event.date}</p>
+                        </div>
+
+                        <div class="saved-event-card__meta">
+                            <span>${event.difficulty}</span>
+                            <span>${event.price}</span>
+                            
+                            ${regLink}
+
+                            <button
+                                class="saved-event-card__remove"
+                                type="button"
+                                data-saved-index="${index}"
+                                aria-label="Usuń zapisane wydarzenie">
+                                <i class="bi bi-x-lg" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            })
+            .join("");
+
+        savedEventsList.innerHTML += savedCards;
+        savedEvents = []; // Czyścimy tablicę po wklejeniu na ekran
     }
-
-    const savedCards = savedEvents
-        .map((event, index) => {
-            return `
-                <article class="saved-event-card">
-                    <div>
-                        <span class="saved-event-card__type">${event.sportType}</span>
-                        <h3>${event.name}</h3>
-                        <p>${event.city} - ${event.date}</p>
-                    </div>
-
-                    <div class="saved-event-card__meta">
-                        <span>${event.difficulty}</span>
-                        <span>${event.price}</span>
-
-                        <button
-                            class="saved-event-card__remove"
-                            type="button"
-                            data-saved-index="${index}"
-                            aria-label="Usuń zapisane wydarzenie">
-                            <i class="bi bi-x-lg" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </article>
-            `;
-        })
-        .join("");
-
-    savedEventsList.innerHTML = savedCards;
-
-    const removeButtons = savedEventsList.querySelectorAll(".saved-event-card__remove");
-
-    removeButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const eventIndex = Number(button.dataset.savedIndex);
-
-            savedEvents.splice(eventIndex, 1);
-            renderSavedEvents();
-        });
-    });
 }
 
-function saveCurrentEvent() {
+async function saveCurrentEvent() {
     const event = visibleEvents[currentEventIndex];
     if (!event) return;
 
@@ -163,6 +156,23 @@ function saveCurrentEvent() {
     if (!alreadySaved) {
         savedEvents.push(event);
         renderSavedEvents();
+
+        try {
+            const formData = new FormData();
+            formData.append('eventId', event.id);
+            formData.append('status', 'Liked');
+
+            const response = await fetch('/Events/Swipe', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                console.error("Nie udało się zapisać w bazie. Czy jesteś zalogowany?");
+            }
+        } catch (error) {
+            console.error("Błąd połączenia z serwerem: ", error);
+        }
     }
 }
 
@@ -235,7 +245,29 @@ function initDynamicFilters() {
     }
 
 }
+async function handleRemoveClick(e) {
+    const removeBtn = e.target.closest(".saved-event-card__remove");
+    if (removeBtn) {
+        
+        const card = removeBtn.closest(".saved-event-card");
+        if (card) {
+            card.remove();
+        }
+        const eventId = removeBtn.getAttribute("data-event-id")
+        try {
+            const formData = new FormData();
+            formData.append('eventId', eventId)
+            await fetch('/Events/RemoveSwipe', {
+                method: 'POST',
+                body: formData
+            });
+        } catch (error) {
+            console.error("Błąd łączenia z serwerem przy usuwaniu: ", error);
+        }
+    }
+}
 
+document.body.addEventListener("click", handleRemoveClick);
 function initSwipe() {
     const rawData = window.eventsFromDatabase && window.eventsFromDatabase.length > 0
         ? window.eventsFromDatabase
@@ -249,7 +281,8 @@ function initSwipe() {
         date: event.Date ? new Date(event.Date).toLocaleDateString() : event.date,
         description: event.Description || event.description,
         difficulty: event.DifficultyLevel || event.difficulty,
-        price: event.Price ? `${event.Price} zł` : event.price
+        price: event.Price ? `${event.Price} zł` : event.price,
+        registrationLink: event.RegistrationLink || event.registrationLink
     }));
 
     visibleEvents = [...allMappedEvents];
@@ -295,5 +328,6 @@ function initSwipe() {
     initDynamicFilters();
     renderCurrentEvent();
     renderSavedEvents();
-}
 
+}
+document.addEventListener("DOMContentLoaded", initSwipe);
