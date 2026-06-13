@@ -14,7 +14,7 @@
    * `Prywatność` — informacje dotyczące polityki prywatności
 
 <p align="center">
-  <img src="Screenshots/home_page.png" alt="Home page">
+  <img src="screenshots/home_page.png" alt="Home page">
 </p>
 
 ---
@@ -24,7 +24,7 @@
 1. Kliknij w menu opcję `Znajdź wydarzenia`.
 
 <p align="center">
-  <img src="Screenshots/event_browsing.png" alt="Event browsing">
+  <img src="screenshots/event_browsing.png" alt="Event browsing">
 </p>
 
 2. Na ekranie pojawi się karta wydarzenia sportowego.
@@ -65,7 +65,7 @@ Możesz filtrować wydarzenia według:
 2. Wybierz jedną z dostępnych opcji, na przykład `Bieg górski`, `Maraton`, `Triathlon`, `Półmaraton`, `HYROX` lub `Wyścig kolarski`.
 
 <p align="center">
-  <img src="Screenshots/sport_type_filter.png" alt="Sport type filter">
+  <img src="screenshots/sport_type_filter.png" alt="Sport type filter">
 </p>
 
 ### 3.2. Filtrowanie według lokalizacji
@@ -74,7 +74,7 @@ Możesz filtrować wydarzenia według:
 2. Wybierz miasto lub miejsce, które Cię interesuje.
 
 <p align="center">
-  <img src="Screenshots/place.png" alt="Location filter">
+  <img src="screenshots/place.png" alt="Location filter">
 </p>
 
 ### 3.3. Filtrowanie według poziomu trudności
@@ -83,7 +83,7 @@ Możesz filtrować wydarzenia według:
 2. Wybierz poziom, na przykład `Łatwy`, `Średni`, `Trudny` lub `Ekstremalny`.
 
 <p align="center">
-  <img src="Screenshots/difficulty_filter.png" alt="Difficulty filter">
+  <img src="screenshots/difficulty_filter.png" alt="Difficulty filter">
 </p>
 
 ---
@@ -96,7 +96,7 @@ Możesz filtrować wydarzenia według:
 4. Wydarzenie zostanie dodane do listy zapisanych wydarzeń.
 
 <p align="center">
-  <img src="Screenshots/like.png" alt="Like event">
+  <img src="screenshots/like.png" alt="Like event">
 </p>
 
 ---
@@ -109,7 +109,7 @@ Możesz filtrować wydarzenia według:
 4. Aplikacja pominie aktualne wydarzenie i przejdzie do kolejnej karty.
 
 <p align="center">
-  <img src="Screenshots/skip.png" alt="Skip event">
+  <img src="screenshots/skip.png" alt="Skip event">
 </p>
 
 ---
@@ -121,7 +121,7 @@ Możesz filtrować wydarzenia według:
 3. Przy każdym wydarzeniu możesz sprawdzić podstawowe informacje, takie jak nazwa, lokalizacja, data, typ wydarzenia, poziom trudności i cena.
 
 <p align="center">
-  <img src="Screenshots/saved_events.png" alt="Saved events">
+  <img src="screenshots/saved_events.png" alt="Saved events">
 </p>
 
 ---
@@ -131,7 +131,7 @@ Możesz filtrować wydarzenia według:
 1. Kliknij w menu opcję `Dodaj wydarzenie`.
 
 <p align="center">
-  <img src="Screenshots/add_event.png" alt="Add event page">
+  <img src="screenshots/add_event.png" alt="Add event page">
 </p>
 
 2. Wypełnij formularz zgłoszenia wydarzenia.
@@ -148,7 +148,7 @@ Możesz filtrować wydarzenia według:
 4. Po uzupełnieniu danych wyślij formularz
 
 <p align="center">
-  <img src="Screenshots/verify_event.png" alt="Verify event">
+  <img src="screenshots/verify_event.png" alt="Verify event">
 </p>
 
 Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administratora.
@@ -162,7 +162,7 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 2. Przeczytaj informacje o aplikacji SportSwipe, celu projektu oraz autorach.
 
 <p align="center">
-  <img src="Screenshots/about_us.png" alt="About us page">
+  <img src="screenshots/about_us.png" alt="About us page">
 </p>
 
 ---
@@ -173,7 +173,7 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 2. Zapoznaj się z informacjami dotyczącymi danych podawanych w formularzu zgłoszenia wydarzenia.
 
 <p align="center">
-  <img src="Screenshots/privacy_policy.png" alt="Privacy policy">
+  <img src="screenshots/privacy_policy.png" alt="Privacy policy">
 </p>
 
 ---
@@ -192,7 +192,7 @@ Przykład:
 4. Kliknij przycisk `Zaloguj się`.
 
 <p align="center">
-  <img src="Screenshots/admin_login.png" alt="Admin login">
+  <img src="screenshots/admin_login.png" alt="Admin login">
 </p>
 
 ---
@@ -210,7 +210,7 @@ Przykład:
    * `Wyloguj się` — zakończenie pracy w panelu
 
 <p align="center">
-  <img src="Screenshots/admin_dashboard.png" alt="Admin dashboard">
+  <img src="screenshots/admin_dashboard.png" alt="Admin dashboard">
 </p>
 
 ---
@@ -232,7 +232,7 @@ Przykład:
    - `Usuń` — usunięcie wydarzenia z listy
 
 <p align="center">
-  <img src="Screenshots/events_list.png" alt="Events list">
+  <img src="screenshots/events_list.png" alt="Events list">
 </p>
 
 ---
@@ -246,7 +246,7 @@ Przykład:
 5. Po zapisaniu wróć do listy wydarzeń i sprawdź, czy nowe wydarzenie zostało dodane.
 
 <p align="center">
-  <img src="Screenshots/admin_add_event.png" alt="Admin add event">
+  <img src="screenshots/admin_add_event.png" alt="Admin add event">
 </p>
 
 ---
@@ -276,7 +276,7 @@ Przykład:
 4. Aby dodać nową sekcję tekstową, kliknij przycisk `Dodaj nową sekcję`.
 
 <p align="center">
-  <img src="Screenshots/content_management.png" alt="Content management">
+  <img src="screenshots/content_management.png" alt="Content management">
 </p>
 
 5. W formularzu uzupełnij:
@@ -289,7 +289,7 @@ Przykład:
 9. Po zapisaniu wróć na stronę publiczną i sprawdź, czy nowa lub zmieniona treść jest widoczna.
 
 <p align="center">
-  <img src="Screenshots/new_section.png" alt="New content section">
+  <img src="screenshots/new_section.png" alt="New content section">
 </p>
 
 ---
@@ -299,7 +299,7 @@ Przykład:
 1. Po zakończeniu pracy w panelu kliknij opcję `Wyloguj się`.
 
 <p align="center">
-  <img src="Screenshots/admin_logout.png" alt="Admin log out">
+  <img src="screenshots/admin_logout.png" alt="Admin log out">
 </p>
 
 2. Po wylogowaniu dostęp do panelu administracyjnego zostanie zakończony.
@@ -314,5 +314,5 @@ Przykład:
 4. Możesz przeglądać wydarzenia, zapisywać je i korzystać z formularzy podobnie jak na komputerze.
 
 <p align="center">
-  <img src="Screenshots/mobile_view.png" alt="Mobile view" width="300">
+  <img src="screenshots/mobile_view.png" alt="Mobile view" width="300">
 </p>
