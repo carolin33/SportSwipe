@@ -149,19 +149,6 @@
             </div>
         </div>
         <form class="submit-event-form" id="submitEventForm" asp-controller="Home" asp-action="CreateUserEvent" method="post">
-            @if (TempData["SuccessMessage"] != null)
-            {
-                <div class="alert alert-success text-center fw-bold">
-                    @TempData["SuccessMessage"]
-                </div>
-            }
-
-            @if (TempData["ErrorMessage"] != null)
-            {
-                <div class="alert alert-danger text-center fw-bold">
-                    @TempData["ErrorMessage"]
-                </div>
-            }
             @Html.AntiForgeryToken()
 
             <div class="submit-event-form__grid">
@@ -320,7 +307,7 @@
         <p>Aplikacja webowa do wyszukiwania wydarzeń sportowych.</p>
     </div>
 </section>
-<!--
+
 <div class="submission-toast" id="submissionToast" role="status" aria-live="polite">
     <button class="submission-toast__close" id="submissionToastClose" type="button" aria-label="Zamknij komunikat">
         ×
@@ -335,9 +322,26 @@
         <p>Twoje wydarzenie zostało wysłane do weryfikacji administratora.</p>
     </div>
 </div>
--->
+
 <script>
     var dbEventsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
     window.eventsFromDatabase = dbEventsData;
 </script>
 <script src="~/js/cms-fetch.js"></script>
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            showSubmissionToast("Dziękujemy!", "@Html.Raw(@TempData["SuccessMessage"])", false);
+        });
+    </script>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            showSubmissionToast("Uwaga", "@Html.Raw(@TempData["ErrorMessage"])", true);
+        });
+    </script>
+}
