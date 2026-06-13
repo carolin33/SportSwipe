@@ -39,29 +39,32 @@ namespace SportSwipe.Controllers
         }
         [HttpPost]
 
-        public IActionResult Edit(Event modifEvent, IFormFile? ImageFile) {
+        public IActionResult Edit(Event modifEvent, IFormFile? ImageFile, string? ImageUrl)
+        {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
-            string imageFolder = Path.Combine(_env.WebRootPath, "images");
-            if (!Directory.Exists(imageFolder))
+
+            if (ImageFile != null && ImageFile.Length > 0 && !string.IsNullOrEmpty(ImageUrl))
             {
-                Directory.CreateDirectory(imageFolder);
+                ModelState.AddModelError(string.Empty, "Błąd: Wybierz tylko jedną metodę dodania zdjęcia (plik z dysku albo link).");
+                ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
+                return View(modifEvent);
             }
+
+            var staryEvent = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
+
             if (ImageFile != null && ImageFile.Length > 0)
             {
-                var oldImage = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
-
-                if (oldImage != null && !string.IsNullOrEmpty(oldImage.ImageUrl))
+                string imageFolder = Path.Combine(_env.WebRootPath, "images");
+                if (!Directory.Exists(imageFolder)) Directory.CreateDirectory(imageFolder);
+                if (staryEvent != null && !string.IsNullOrEmpty(staryEvent.ImageUrl) && staryEvent.ImageUrl.StartsWith("/images/"))
                 {
-                    string oldPath = Path.Combine(_env.WebRootPath, oldImage.ImageUrl.TrimStart('/'));
-                    if (System.IO.File.Exists(oldPath))
-                    {
-                        System.IO.File.Delete(oldPath);
-                    }
+                    string oldPath = Path.Combine(_env.WebRootPath, staryEvent.ImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(oldPath)) System.IO.File.Delete(oldPath);
                 }
 
                 string nameRandom = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
-                string filePath = Path.Combine(_env.WebRootPath, "images", nameRandom);
+                string filePath = Path.Combine(imageFolder, nameRandom);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
@@ -69,12 +72,20 @@ namespace SportSwipe.Controllers
                 }
                 modifEvent.ImageUrl = "/images/" + nameRandom;
             }
+            else if (!string.IsNullOrEmpty(ImageUrl))
+            {
+                if (staryEvent != null && !string.IsNullOrEmpty(staryEvent.ImageUrl) && staryEvent.ImageUrl.StartsWith("/images/"))
+                {
+                    string oldPath = Path.Combine(_env.WebRootPath, staryEvent.ImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(oldPath)) System.IO.File.Delete(oldPath);
+                }
+                modifEvent.ImageUrl = ImageUrl;
+            }
             else
             {
-                var stareWydarzenie = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
-                if (stareWydarzenie != null)
+                if (staryEvent != null)
                 {
-                    modifEvent.ImageUrl = stareWydarzenie.ImageUrl;
+                    modifEvent.ImageUrl = staryEvent.ImageUrl;
                 }
             }
 
@@ -87,7 +98,6 @@ namespace SportSwipe.Controllers
 
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
             return View(modifEvent);
-
         }
 
         [HttpGet]
@@ -102,7 +112,7 @@ namespace SportSwipe.Controllers
             var eventToDelete = _context.Events.FirstOrDefault(e => e.Id == id);
             if (eventToDelete != null)
             {
-                if (!string.IsNullOrEmpty(eventToDelete.ImageUrl))
+                if (!string.IsNullOrEmpty(eventToDelete.ImageUrl) && eventToDelete.ImageUrl.StartsWith("/images/"))
                 {
                     string filePath = Path.Combine(_env.WebRootPath, eventToDelete.ImageUrl.TrimStart('/'));
                     if (System.IO.File.Exists(filePath))
@@ -125,26 +135,35 @@ namespace SportSwipe.Controllers
 
         [HttpPost]
 
-        public IActionResult Create(Event newEvent, IFormFile? ImageFile)
+        public IActionResult Create(Event newEvent, IFormFile? ImageFile, string? ImageUrl)
         {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
-            string imageFolder = Path.Combine(_env.WebRootPath, "images");
-            if (!Directory.Exists(imageFolder))
-            {
-                Directory.CreateDirectory(imageFolder);
-            }
-            if (ImageFile != null && ImageFile.Length > 0)
 
+            if (ImageFile != null && ImageFile.Length > 0 && !string.IsNullOrEmpty(ImageUrl))
             {
+                ModelState.AddModelError(string.Empty, "Błąd: Wybierz tylko jedną metodę dodania zdjęcia (plik z dysku albo link).");
+                ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", newEvent.CategoryId);
+                return View(newEvent);
+            }
+
+            if (ImageFile != null && ImageFile.Length > 0)
+            {
+                string imageFolder = Path.Combine(_env.WebRootPath, "images");
+                if (!Directory.Exists(imageFolder)) Directory.CreateDirectory(imageFolder);
+
                 string nameRandom = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
-                string filePath = Path.Combine(_env.WebRootPath, "images", nameRandom);
+                string filePath = Path.Combine(imageFolder, nameRandom);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
                     ImageFile.CopyTo(fileStream);
                 }
                 newEvent.ImageUrl = "/images/" + nameRandom;
+            }
+            else if (!string.IsNullOrEmpty(ImageUrl))
+            {
+                newEvent.ImageUrl = ImageUrl;
             }
 
             if (ModelState.IsValid)

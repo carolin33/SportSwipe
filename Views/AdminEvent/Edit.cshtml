@@ -54,8 +54,15 @@
 
     <div class="mb-3">
         <label class="form-label">Wstaw zdjęcie</label>
-        <p>Aktualne: @Model.ImageUrl</p>
         <input name="ImageFile" type="file" accept="image/*" class="form-control" />
+    </div>
+
+    <p class="text-center text-muted my-1">— LUB —</p>
+    <p class="text-center text-muted my-1">Aktualne zdjęcie: @Model.ImageUrl</p>
+
+    <div class="mb-3">
+        <label class="form-label">Wklej adres URL do zdjęcia</label>
+        <input name="ImageUrl" type="text" class="form-control" placeholder="" />
     </div>
 
     <div class="mb-3">

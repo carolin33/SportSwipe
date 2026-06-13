@@ -1,6 +1,42 @@
 ﻿@model IEnumerable<SportSwipe.Models.Event>
 
 
+<div>
+    <h1>Pulpit Administratora</h1>
+    <hr />
 
+    <div class="col mb-4">
 
-<h1>Pulpit Administratora </h1>
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Wszystkie Wydarzenia</h5>
+                    <h3>@Model.Count()</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Nadchodzące</h5>
+                    <h3>@Model.Count(e => e.Date >= DateTime.Today)</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Zarządzanie</h5>
+                    <a asp-controller="AdminEvent" asp-action="Create" class="btn btn-warning mt-2">
+                        Dodaj nowe wydarzenie
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+ 
+</div>
