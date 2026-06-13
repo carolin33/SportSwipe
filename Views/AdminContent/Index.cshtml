@@ -12,8 +12,8 @@
                     <th style="width: 5%;">Id</th>
                     <th style="width: 10%;">Nazwa Sekcji</th>
                     <th style="width: 10%;">Tytuł</th>
-                    <th style="width: 60%;">Zawartość</th>
-                    <th style="width: 15%;">Akcje</th>
+                    <th style="width: 52%;">Zawartość</th>
+                    <th style="width: 23%;" class="text-nowrap">Akcje</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,9 +28,11 @@
                                 @item.Content
                             </div>
                         </td>
-                        <td>
+                        <td class="text-nowrap">
+                            <div class="d-flex gap-1">
                             <a class="btn btn-sm btn-warning mb-1" asp-action="Edit" asp-route-id="@item.Id">Edytuj</a>
                             <a class="btn btn-sm btn-danger mb-1" asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+                            </div>
                         </td>
                     </tr>
                 }
