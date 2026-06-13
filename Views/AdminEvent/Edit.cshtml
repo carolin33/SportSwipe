@@ -1,4 +1,13 @@
 ﻿@model SportSwipe.Models.Event
+
+@if(ViewBag.IsPendingApproval == true)
+{
+    <h2>Weryfikacja nowego wydarzenia</h2>
+}
+else
+{
+    <h2>Edycja wydarzenia</h2>
+}
 <form method="post" asp-action="Edit" enctype="multipart/form-data"  style="max-width: 600px;">
     <input type="hidden" asp-for="Id" />
 
@@ -76,9 +85,16 @@
         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
-
     <div class="mt-4">
-        <button type="submit" class="btn btn-primary">Zmień</button>
-        <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+        @if (ViewBag.IsPendingApproval == true)
+        {
+            <button type="submit" class="btn btn-success">Zaakceptuj i Zapisz</button>
+            <a asp-action="PendingEvents" class="btn btn-secondary ms-2">Anuluj</a>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+        }
     </div>
 </form>

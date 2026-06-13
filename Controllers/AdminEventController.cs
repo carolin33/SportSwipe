@@ -22,7 +22,7 @@ namespace SportSwipe.Controllers
         public IActionResult Index(string searchString)
         {
             ViewData["CurrentFilter"] = searchString;
-            var events = _context.Events.AsQueryable();
+            var events = _context.Events.Where(e => e.Approved == true).AsQueryable();
             if (!string.IsNullOrEmpty(searchString))
             {
                 events = events.Where(e => e.Name.Contains(searchString) || e.Id.ToString() == searchString);
@@ -30,11 +30,24 @@ namespace SportSwipe.Controllers
             return View(events.ToList());
         }
 
+        public IActionResult PendingEvents(string searchString)
+        {
+            ViewData["CurrentFilter"] = searchString;
+            var events = _context.Events.Where(e => e.Approved == false).AsQueryable();
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                events = events.Where(e => e.Name.Contains(searchString) || e.Id.ToString() == searchString);
+            }
+            return View(events.ToList());
+        }
+
+
         [HttpGet]
         public IActionResult Edit(int id) {
             var wydarzenie = _context.Events.FirstOrDefault(e => e.Id == id);
             if (wydarzenie == null) return NotFound();
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name");
+            ViewBag.IsPendingApproval = !wydarzenie.Approved;
             return View(wydarzenie);
         }
         [HttpPost]
@@ -88,12 +101,14 @@ namespace SportSwipe.Controllers
                     modifEvent.ImageUrl = staryEvent.ImageUrl;
                 }
             }
-
+            bool wasApproved = modifEvent.Approved;
+            modifEvent.Approved = true;
             if (ModelState.IsValid)
             {
                 _context.Events.Update(modifEvent);
                 _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
+                if (wasApproved == true) return RedirectToAction(nameof(Index));
+                else return RedirectToAction("PendingEvents");
             }
 
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
@@ -104,6 +119,7 @@ namespace SportSwipe.Controllers
         public IActionResult Delete(int id) {
             var wydarzenie = _context.Events.FirstOrDefault(e => e.Id == id);
             if (wydarzenie == null) return NotFound();
+            ViewBag.IsPendingApproval = !wydarzenie.Approved;
             return View(wydarzenie);
         }
         [HttpPost]
@@ -123,6 +139,9 @@ namespace SportSwipe.Controllers
 
                 _context.Events.Remove(eventToDelete);
                 _context.SaveChanges();
+                if (eventToDelete.Approved == true) return RedirectToAction(nameof(Index));
+                else return RedirectToAction("PendingEvents");
+
             }
             return RedirectToAction(nameof(Index));
         }
@@ -165,7 +184,7 @@ namespace SportSwipe.Controllers
             {
                 newEvent.ImageUrl = ImageUrl;
             }
-
+            newEvent.Approved = true;
             if (ModelState.IsValid)
             {
                 _context.Events.Add(newEvent);

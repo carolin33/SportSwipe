@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<SportSwipe.Models.Event>
+
 @{
     ViewData["Title"] = "Znajdź wydarzenie sportowe";
 }
@@ -141,68 +142,85 @@
                 Wypełnij formularz, a zgłoszenie trafi do administratora do weryfikacji.
             </p>
         </div>
+        <form class="submit-event-form" id="submitEventForm" asp-controller="Home" asp-action="CreateUserEvent" method="post">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success text-center fw-bold">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
 
-        <form class="submit-event-form" id="submitEventForm">
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger text-center fw-bold">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+            @Html.AntiForgeryToken()
+
             <div class="submit-event-form__grid">
                 <div class="form-field">
-                    <label for="submittedEventName">Nazwa wydarzenia</label>
-                    <input type="text" id="submittedEventName" name="name" placeholder="Np. Bieg Niepodległości" required>
+                    <label for="Name">Nazwa wydarzenia</label>
+                    <input type="text" id="Name" name="Name" placeholder="Np. Bieg Niepodległości" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedSportType">Rodzaj wydarzenia</label>
-                    <select id="submittedSportType" name="sportType" required>
-                        <option value="">Wybierz rodzaj</option>
-                        <option value="Bieg">Bieg</option>
-                        <option value="Maraton">Maraton</option>
-                        <option value="Triathlon">Triathlon</option>
-                        <option value="HYROX">HYROX</option>
-                        <option value="Rower">Rower</option>
-                        <option value="Fitness">Fitness</option>
+                    <label for="CategoryId">Kategoria wydarzenia</label>
+                    <select id="CategoryId" name="CategoryId" class="form-select" asp-items="ViewBag.Categories" required>
+                        <option value="">-- Wybierz kategorię --</option>
                     </select>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedCity">Miasto</label>
-                    <input type="text" id="submittedCity" name="city" placeholder="Np. Kraków" required>
+                    <label for="Country">Kraj</label>
+                    <input type="text" id="Country" name="Country" placeholder="Np. Polska" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedDate">Data wydarzenia</label>
-                    <input type="date" id="submittedDate" name="date" required>
+                    <label for="City">Miasto</label>
+                    <input type="text" id="City" name="City" placeholder="Np. Kraków" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedDifficulty">Poziom trudności</label>
-                    <select id="submittedDifficulty" name="difficulty" required>
+                    <label for="Date">Data wydarzenia</label>
+                    <input type="date" id="Date" name="Date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="DifficultyLevel">Poziom trudności</label>
+                    <select id="DifficultyLevel" name="DifficultyLevel" required>
                         <option value="">Wybierz poziom</option>
                         <option value="Łatwy">Łatwy</option>
                         <option value="Średni">Średni</option>
                         <option value="Trudny">Trudny</option>
+                        <option value="Ekstremalny">Ekstremalny</option>
                     </select>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedPrice">Cena</label>
-                    <input type="text" id="submittedPrice" name="price" placeholder="Np. 120 zł" required>
+                    <label for="Price">Cena</label>
+                    <input type="number" step="0.01" id="Price" name="Price" placeholder="120" required>
                 </div>
             </div>
 
             <div class="form-field">
-                <label for="submittedDescription">Opis wydarzenia</label>
-                <textarea id="submittedDescription" name="description" rows="5" placeholder="Krótko opisz wydarzenie, poziom trudności, trasę albo zasady udziału." required></textarea>
+                <label for="Description">Opis wydarzenia</label>
+                <textarea id="Description" name="Description" rows="5" placeholder="Krótko opisz wydarzenie, poziom trudności, trasę albo zasady udziału." required></textarea>
             </div>
 
             <div class="form-field">
-                <label for="submittedLink">Link do zapisów</label>
-                <input type="url" id="submittedLink" name="registrationLink" placeholder="https://...">
+                <label for="ImageUrl">Link do zdjęcia (URL)</label>
+                <input type="text" id="ImageUrl" name="ImageUrl" placeholder="https://photo.pl/obrazek.jpg" required>
+            </div>
+
+            <div class="form-field">
+                <label for="RegistrationLink">Link do zapisów</label>
+                <input type="text" id="RegistrationLink" name="RegistrationLink" placeholder="https://...">
             </div>
 
             <button type="submit" class="btn btn--primary submit-event-form__button">
                 Wyślij do weryfikacji
             </button>
-
-            
         </form>
     </div>
 </section>

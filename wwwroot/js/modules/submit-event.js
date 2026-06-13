@@ -1,3 +1,4 @@
+/*
 let submissionToastTimeout;
 
 function showSubmissionToast() {
@@ -17,6 +18,8 @@ function showSubmissionToast() {
 }
 
 function initSubmissionToast() {
+
+    
     const toast = document.getElementById("submissionToast");
     const closeButton = document.getElementById("submissionToastClose");
 
@@ -58,4 +61,5 @@ function initSubmitEventForm() {
     });
 
     initSubmissionToast();
+   */
 }

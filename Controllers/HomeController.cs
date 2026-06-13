@@ -1,8 +1,11 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using SportSwipe.Data;
 using SportSwipe.Models;
 using SportSwipe.Services;
+using System.Diagnostics;
 namespace SportSwipe.Controllers;
 
 public class HomeController : Controller
@@ -21,6 +24,8 @@ public class HomeController : Controller
     public async Task<IActionResult> Index()
     {
         var events = await _eventService.getEventsAsync(null, null, null);
+
+        ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name");
 
         return View(events);
     }
@@ -45,7 +50,47 @@ public class HomeController : Controller
 
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult CreateUserEvent(Event newUserEvent) {
+        var lastSubmitTimeStr = HttpContext.Session.GetString("LastEventSubmitTime");
 
+        if (!string.IsNullOrEmpty(lastSubmitTimeStr))
+        {
+            DateTime lastSubmitTime = DateTime.Parse(lastSubmitTimeStr);
+            if ((DateTime.UtcNow - lastSubmitTime).TotalSeconds < 60)
+            {
+                TempData["ErrorMessage"] = "Mo¿esz dodaæ tylko jedno wydarzenie na minutê. Spróbuj ponownie póŸniej.";
+                return RedirectToAction("Index");
+            }
+        }
+
+        ModelState.Remove("Category");
+
+        if (ModelState.IsValid)
+        {
+            newUserEvent.Approved = false;
+
+            var chosenCategory = _context.Categories.FirstOrDefault(c => c.Id == newUserEvent.CategoryId);
+            if (chosenCategory != null)
+            {
+                newUserEvent.SportType = chosenCategory.Name;
+            }
+
+            _context.Events.Add(newUserEvent);
+            _context.SaveChanges();
+            HttpContext.Session.SetString("LastEventSubmitTime", DateTime.UtcNow.ToString());
+
+
+
+            TempData["SuccessMessage"] = "Dziêkujemy! Wydarzenie zosta³o przekazane do weryfikacji przez administratora.";
+            return RedirectToAction("Index","Home",fragment: "submitEventForm");
+        }
+
+        TempData["ErrorMessage"] = "Wyst¹pi³ b³¹d podczas walidacji formularza. SprawdŸ wprowadzone dane.";
+
+        return RedirectToAction("Index", "Home", fragment: "submitEventForm");
+    }
 
 
 
