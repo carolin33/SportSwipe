@@ -59,6 +59,11 @@ Możesz filtrować wydarzenia według:
 * lokalizacji
 * poziomu trudności
 
+W razie potrzeby można usunąć wybrane filtry klikająć przycisk po prawej stronie `Wyczyść filtry`
+<p align="center">
+  <img src="Screenshots/clear_button.png" alt="Clear filters">
+</p>
+
 ### 3.1. Filtrowanie według rodzaju wydarzenia
 
 1. Kliknij listę rozwijaną dotyczącą rodzaju wydarzenia.
@@ -96,7 +101,7 @@ Możesz filtrować wydarzenia według:
 4. Wydarzenie zostanie dodane do listy zapisanych wydarzeń.
 
 <p align="center">
-  <img src="Screenshots/like.png" alt="Like event">
+  <img src="Screenshots/like.png" alt="Like event" width= "280">
 </p>
 
 ---
@@ -109,7 +114,7 @@ Możesz filtrować wydarzenia według:
 4. Aplikacja pominie aktualne wydarzenie i przejdzie do kolejnej karty.
 
 <p align="center">
-  <img src="Screenshots/skip.png" alt="Skip event">
+  <img src="Screenshots/skip.png" alt="Skip event" width= "280">
 </p>
 
 ---
@@ -144,6 +149,7 @@ Możesz filtrować wydarzenia według:
    * poziom trudności
    * cenę
    * opis wydarzenia
+	* link do zdjęcia wydarzenia
    * link do zapisów
 4. Po uzupełnieniu danych wyślij formularz
 
@@ -206,6 +212,7 @@ Przykład:
    * `Pulpit` - przejście do głównego widoku panelu
    * `Lista Wydarzeń` - zarządzanie wydarzeniami
    * `Dodaj Wydarzenie` - dodanie nowego wydarzenia
+	* `Wydarzenia do akceptacji` - wypełnione formularze z wydarzeniami do akceptacji
    * `Zarządzanie Treścią` - edycja tekstów widocznych na stronie
    * `Wyloguj się` - zakończenie pracy w panelu
 
@@ -239,7 +246,11 @@ Przykład:
 
 ## 13. Dodawanie wydarzenia przez administratora
 
-1. W panelu administratora kliknij opcję `Dodaj Wydarzenie`.
+1. W panelu administratora kliknij opcję `Dodaj Wydarzenie` lub na pulpicie przycisk `Dodaj nowe wydarzenie`.
+<p align="center">
+  <img src="Screenshots/admin_add_event1.png" alt="Admin add event path">
+</p>
+
 2. Uzupełnij formularz danymi wydarzenia.
 3. Sprawdź, czy wszystkie informacje są poprawne.
 4. Zapisz wydarzenie.
@@ -255,10 +266,14 @@ Przykład:
 
 1. Jeżeli użytkownik zgłosi nowe wydarzenie przez formularz `Dodaj wydarzenie`, administrator może sprawdzić je w panelu CMS.
 2. W tym celu przejdź do panelu administratora.
-3. Otwórz listę wydarzeń lub odpowiednią sekcję zgłoszeń, jeśli jest dostępna w aplikacji.
+3. Otwórz `Wydarzenia do akceptacji`.
+<p align="center">
+  <img src="Screenshots/accept_event.png" alt="Admin add event">
+</p>
+
 4. Sprawdź dane przesłane przez użytkownika.
-5. Jeżeli dane są poprawne, możesz zostawić wydarzenie w bazie lub edytować je przed publikacją.
-6. Jeżeli wydarzenie jest błędne, możesz je usunąć z listy.
+5. Jeżeli dane są poprawne, możesz je zaakceptować klikając zielony przycisk `Akceptuj`.
+6. Jeżeli wydarzenie jest błędne, możesz je usunąć z listy poprzez kliknięcie czerwonego przycisku `Usuń`.
 
 
 ---
@@ -267,6 +282,10 @@ Przykład:
 
 1. Zaloguj się do panelu administracyjnego.
 2. W menu po lewej stronie kliknij opcję `Zarządzanie Treścią`.
+<p align="center">
+  <img src="Screenshots/content_management.png" alt="Content management">
+</p>
+
 3. Na ekranie pojawi się tabela z sekcjami treści. W tabeli widoczne są kolumny:
    - `Id`
    - `Nazwa Sekcji`
@@ -276,7 +295,7 @@ Przykład:
 4. Aby dodać nową sekcję tekstową, kliknij przycisk `Dodaj nową sekcję`.
 
 <p align="center">
-  <img src="Screenshots/content_management.png" alt="Content management">
+  <img src="Screenshots/new_section.png" alt="New content section">
 </p>
 
 5. W formularzu uzupełnij:
@@ -288,9 +307,6 @@ Przykład:
 8. Jeżeli nie chcesz zapisywać zmian, kliknij `Anuluj`.
 9. Po zapisaniu wróć na stronę publiczną i sprawdź, czy nowa lub zmieniona treść jest widoczna.
 
-<p align="center">
-  <img src="Screenshots/new_section.png" alt="New content section">
-</p>
 
 ---
 
