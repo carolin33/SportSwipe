@@ -254,19 +254,22 @@
         </div>
 
         <div class="about-section__content" data-cms="about_us">
-            <p>Jesteśmy studentami kierunku Informatyka i Ekonometria, którzy interesują się nowymi technologiami,
-            analizą danych oraz aktywnym stylem życia. Podczas szukania wydarzeń sportowych zauważyliśmy,
-            że informacje o biegach, triathlonach, zawodach rowerowych czy wydarzeniach fitness są często
-            rozproszone po wielu różnych stronach.
-            <p/>
             <p>
-            SportSwipe powstał jako odpowiedź na ten problem. Chcieliśmy stworzyć aplikację, która pozwala
-            szybko i intuicyjnie przeglądać wydarzenia sportowe w jednym miejscu — w formie kart inspirowanych
-            mechanizmem swipe.
+                Jesteśmy studentami kierunku Informatyka i Ekonometria, którzy interesują się nowymi technologiami,
+                analizą danych oraz aktywnym stylem życia. Podczas szukania wydarzeń sportowych zauważyliśmy,
+                że informacje o biegach, triathlonach, zawodach rowerowych czy wydarzeniach fitness są często
+                rozproszone po wielu różnych stronach.
             </p>
+
             <p>
-            Projekt tworzą Kuba, Filip, Karolina i Weronika. Każda osoba odpowiada za inną część aplikacji,
-            między innymi frontend, backend, panel administracyjny, bazę danych oraz dokumentację.
+                SportSwipe powstał jako odpowiedź na ten problem. Chcieliśmy stworzyć aplikację, która pozwala
+                szybko i intuicyjnie przeglądać wydarzenia sportowe w jednym miejscu — w formie kart inspirowanych
+                mechanizmem swipe.
+            </p>
+
+            <p>
+                Projekt tworzą Kuba, Filip, Karolina i Weronika. Każda osoba odpowiada za inną część aplikacji,
+                między innymi frontend, backend, panel administracyjny, bazę danych oraz dokumentację.
             </p>
         </div>
     </div>
@@ -317,7 +320,7 @@
         <p>Aplikacja webowa do wyszukiwania wydarzeń sportowych.</p>
     </div>
 </section>
-<!---
+<!--
 <div class="submission-toast" id="submissionToast" role="status" aria-live="polite">
     <button class="submission-toast__close" id="submissionToastClose" type="button" aria-label="Zamknij komunikat">
         ×
@@ -332,7 +335,7 @@
         <p>Twoje wydarzenie zostało wysłane do weryfikacji administratora.</p>
     </div>
 </div>
---->
+-->
 <script>
     var dbEventsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
     window.eventsFromDatabase = dbEventsData;
