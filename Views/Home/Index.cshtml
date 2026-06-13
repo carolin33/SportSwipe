@@ -12,8 +12,10 @@
                 Znajduj wydarzenia sportowe w stylu swipe.
             </h1>
 
-            <div class="home-hero__description">
-                @Html.Raw(ViewData["homeHeroDescription"])
+            <div class="home-hero__description" data-cms="hero_opis">
+                <p>
+                    Przeglądaj maratony, triathlony, HYROX, biegi górskie, zawody rowerowe i inne wydarzenia sportowe w jednym miejscu.
+                </p>
             </div>
 
             <div class="home-hero__actions">
@@ -227,26 +229,21 @@
             <h2>SportSwipe powstał z połączenia technologii, sportu i potrzeby prostszego wyszukiwania wydarzeń</h2>
         </div>
 
-        <div class="about-section__content">
+        <div class="about-section__content" data-cms="about_us">
+            <p>Jesteśmy studentami kierunku Informatyka i Ekonometria, którzy interesują się nowymi technologiami,
+            analizą danych oraz aktywnym stylem życia. Podczas szukania wydarzeń sportowych zauważyliśmy,
+            że informacje o biegach, triathlonach, zawodach rowerowych czy wydarzeniach fitness są często
+            rozproszone po wielu różnych stronach.
+            <p/>
             <p>
-                Jesteśmy studentami kierunku Informatyka i Ekonometria, którzy interesują się nowymi technologiami,
-                analizą danych oraz aktywnym stylem życia. Podczas szukania wydarzeń sportowych zauważyliśmy,
-                że informacje o biegach, triathlonach, zawodach rowerowych czy wydarzeniach fitness są często
-                rozproszone po wielu różnych stronach.
+            SportSwipe powstał jako odpowiedź na ten problem. Chcieliśmy stworzyć aplikację, która pozwala
+            szybko i intuicyjnie przeglądać wydarzenia sportowe w jednym miejscu — w formie kart inspirowanych
+            mechanizmem swipe.
             </p>
-
             <p>
-                SportSwipe powstał jako odpowiedź na ten problem. Chcieliśmy stworzyć aplikację, która pozwala
-                szybko i intuicyjnie przeglądać wydarzenia sportowe w jednym miejscu — w formie kart inspirowanych
-                mechanizmem swipe.
+            Projekt tworzą Kuba, Filip, Karolina i Weronika. Każda osoba odpowiada za inną część aplikacji,
+            między innymi frontend, backend, panel administracyjny, bazę danych oraz dokumentację.
             </p>
-
-            <p>
-                Projekt tworzą Kuba, Filip, Karolina i Weronika. Każda osoba odpowiada za inną część aplikacji,
-                między innymi frontend, backend, panel administracyjny, bazę danych oraz dokumentację.
-            </p>
-
-            
         </div>
     </div>
 </section>
@@ -310,7 +307,9 @@
         <p>Twoje wydarzenie zostało wysłane do weryfikacji administratora.</p>
     </div>
 </div>
+
 <script>
     var dbEventsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
     window.eventsFromDatabase = dbEventsData;
 </script>
+<script src="~/js/cms-fetch.js"></script>

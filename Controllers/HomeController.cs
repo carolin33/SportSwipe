@@ -22,11 +22,6 @@ public class HomeController : Controller
     {
         var events = await _eventService.getEventsAsync(null, null, null);
 
-
-        // Content Control 
-        var homeHeroDescription = _context.PageContents.FirstOrDefault(p => p.SectionName == "Hero - Opis");
-        ViewData["homeHeroDescription"] = homeHeroDescription?.Content ?? "Przegladaj maratony, triathlony, HYROX, biegi gorskie, zawody rowerowe i inne wydarzenia sportowe w jednym miejscu.";
-
         return View(events);
     }
 
@@ -40,6 +35,16 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+
+    [HttpGet]
+    public IActionResult GetPageContents()
+    {
+        var contents = _context.PageContents.ToDictionary(p => p.SectionName, p => p.Content);
+        return Json(contents);
+
+    }
+
 
 
 
