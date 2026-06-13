@@ -16,6 +16,7 @@
         public string ImageUrl { get; set; } = string.Empty;
         public string RegistrationLink { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public bool Approved { get; set; } = false;
 
         public Category Category { get; set; } = null!;
     }
