@@ -1,4 +1,13 @@
 ﻿@model SportSwipe.Models.Event
+
+@if(ViewBag.IsPendingApproval == true)
+{
+    <h2>Weryfikacja nowego wydarzenia</h2>
+}
+else
+{
+    <h2>Edycja wydarzenia</h2>
+}
 <form method="post" asp-action="Edit" enctype="multipart/form-data"  style="max-width: 600px;">
     <input type="hidden" asp-for="Id" />
 
@@ -54,8 +63,15 @@
 
     <div class="mb-3">
         <label class="form-label">Wstaw zdjęcie</label>
-        <p>Aktualne: @Model.ImageUrl</p>
         <input name="ImageFile" type="file" accept="image/*" class="form-control" />
+    </div>
+
+    <p class="text-center text-muted my-1">— LUB —</p>
+    <p class="text-center text-muted my-1">Aktualne zdjęcie: @Model.ImageUrl</p>
+
+    <div class="mb-3">
+        <label class="form-label">Wklej adres URL do zdjęcia</label>
+        <input name="ImageUrl" type="text" class="form-control" placeholder="" />
     </div>
 
     <div class="mb-3">
@@ -69,9 +85,16 @@
         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
-
     <div class="mt-4">
-        <button type="submit" class="btn btn-primary">Zmień</button>
-        <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+        @if (ViewBag.IsPendingApproval == true)
+        {
+            <button type="submit" class="btn btn-success">Zaakceptuj i Zapisz</button>
+            <a asp-action="PendingEvents" class="btn btn-secondary ms-2">Anuluj</a>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+        }
     </div>
 </form>

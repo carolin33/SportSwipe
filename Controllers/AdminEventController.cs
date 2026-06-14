@@ -9,7 +9,7 @@ using SportSwipe.Models;
 
 namespace SportSwipe.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AdminEventController : Controller
     {
         private readonly AppDbContext _context;
@@ -22,7 +22,7 @@ namespace SportSwipe.Controllers
         public IActionResult Index(string searchString)
         {
             ViewData["CurrentFilter"] = searchString;
-            var events = _context.Events.AsQueryable();
+            var events = _context.Events.Where(e => e.Approved == true).AsQueryable();
             if (!string.IsNullOrEmpty(searchString))
             {
                 events = events.Where(e => e.Name.Contains(searchString) || e.Id.ToString() == searchString);
@@ -30,33 +30,54 @@ namespace SportSwipe.Controllers
             return View(events.ToList());
         }
 
+        public IActionResult PendingEvents(string searchString)
+        {
+            ViewData["CurrentFilter"] = searchString;
+            var events = _context.Events.Where(e => e.Approved == false).AsQueryable();
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                events = events.Where(e => e.Name.Contains(searchString) || e.Id.ToString() == searchString);
+            }
+            return View(events.ToList());
+        }
+
+
         [HttpGet]
         public IActionResult Edit(int id) {
             var wydarzenie = _context.Events.FirstOrDefault(e => e.Id == id);
             if (wydarzenie == null) return NotFound();
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name");
+            ViewBag.IsPendingApproval = !wydarzenie.Approved;
             return View(wydarzenie);
         }
         [HttpPost]
 
-        public IActionResult Edit(Event modifEvent, IFormFile? ImageFile) {
+        public IActionResult Edit(Event modifEvent, IFormFile? ImageFile, string? ImageUrl)
+        {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
+
+            if (ImageFile != null && ImageFile.Length > 0 && !string.IsNullOrEmpty(ImageUrl))
+            {
+                ModelState.AddModelError(string.Empty, "Błąd: Wybierz tylko jedną metodę dodania zdjęcia (plik z dysku albo link).");
+                ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
+                return View(modifEvent);
+            }
+
+            var staryEvent = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
+
             if (ImageFile != null && ImageFile.Length > 0)
             {
-                var oldImage = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
-
-                if (oldImage != null && !string.IsNullOrEmpty(oldImage.ImageUrl))
+                string imageFolder = Path.Combine(_env.WebRootPath, "images");
+                if (!Directory.Exists(imageFolder)) Directory.CreateDirectory(imageFolder);
+                if (staryEvent != null && !string.IsNullOrEmpty(staryEvent.ImageUrl) && staryEvent.ImageUrl.StartsWith("/images/"))
                 {
-                    string oldPath = Path.Combine(_env.WebRootPath, oldImage.ImageUrl.TrimStart('/'));
-                    if (System.IO.File.Exists(oldPath))
-                    {
-                        System.IO.File.Delete(oldPath);
-                    }
+                    string oldPath = Path.Combine(_env.WebRootPath, staryEvent.ImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(oldPath)) System.IO.File.Delete(oldPath);
                 }
 
                 string nameRandom = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
-                string filePath = Path.Combine(_env.WebRootPath, "images", nameRandom);
+                string filePath = Path.Combine(imageFolder, nameRandom);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
@@ -64,31 +85,41 @@ namespace SportSwipe.Controllers
                 }
                 modifEvent.ImageUrl = "/images/" + nameRandom;
             }
+            else if (!string.IsNullOrEmpty(ImageUrl))
+            {
+                if (staryEvent != null && !string.IsNullOrEmpty(staryEvent.ImageUrl) && staryEvent.ImageUrl.StartsWith("/images/"))
+                {
+                    string oldPath = Path.Combine(_env.WebRootPath, staryEvent.ImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(oldPath)) System.IO.File.Delete(oldPath);
+                }
+                modifEvent.ImageUrl = ImageUrl;
+            }
             else
             {
-                var stareWydarzenie = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
-                if (stareWydarzenie != null)
+                if (staryEvent != null)
                 {
-                    modifEvent.ImageUrl = stareWydarzenie.ImageUrl;
+                    modifEvent.ImageUrl = staryEvent.ImageUrl;
                 }
             }
-
+            bool wasApproved = modifEvent.Approved;
+            modifEvent.Approved = true;
             if (ModelState.IsValid)
             {
                 _context.Events.Update(modifEvent);
                 _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
+                if (wasApproved == true) return RedirectToAction(nameof(Index));
+                else return RedirectToAction("PendingEvents");
             }
 
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
             return View(modifEvent);
-
         }
 
         [HttpGet]
         public IActionResult Delete(int id) {
             var wydarzenie = _context.Events.FirstOrDefault(e => e.Id == id);
             if (wydarzenie == null) return NotFound();
+            ViewBag.IsPendingApproval = !wydarzenie.Approved;
             return View(wydarzenie);
         }
         [HttpPost]
@@ -97,7 +128,7 @@ namespace SportSwipe.Controllers
             var eventToDelete = _context.Events.FirstOrDefault(e => e.Id == id);
             if (eventToDelete != null)
             {
-                if (!string.IsNullOrEmpty(eventToDelete.ImageUrl))
+                if (!string.IsNullOrEmpty(eventToDelete.ImageUrl) && eventToDelete.ImageUrl.StartsWith("/images/"))
                 {
                     string filePath = Path.Combine(_env.WebRootPath, eventToDelete.ImageUrl.TrimStart('/'));
                     if (System.IO.File.Exists(filePath))
@@ -108,6 +139,9 @@ namespace SportSwipe.Controllers
 
                 _context.Events.Remove(eventToDelete);
                 _context.SaveChanges();
+                if (eventToDelete.Approved == true) return RedirectToAction(nameof(Index));
+                else return RedirectToAction("PendingEvents");
+
             }
             return RedirectToAction(nameof(Index));
         }
@@ -120,15 +154,25 @@ namespace SportSwipe.Controllers
 
         [HttpPost]
 
-        public IActionResult Create(Event newEvent, IFormFile? ImageFile)
+        public IActionResult Create(Event newEvent, IFormFile? ImageFile, string? ImageUrl)
         {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
-            if (ImageFile != null && ImageFile.Length > 0)
 
+            if (ImageFile != null && ImageFile.Length > 0 && !string.IsNullOrEmpty(ImageUrl))
             {
+                ModelState.AddModelError(string.Empty, "Błąd: Wybierz tylko jedną metodę dodania zdjęcia (plik z dysku albo link).");
+                ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", newEvent.CategoryId);
+                return View(newEvent);
+            }
+
+            if (ImageFile != null && ImageFile.Length > 0)
+            {
+                string imageFolder = Path.Combine(_env.WebRootPath, "images");
+                if (!Directory.Exists(imageFolder)) Directory.CreateDirectory(imageFolder);
+
                 string nameRandom = Guid.NewGuid().ToString() + Path.GetExtension(ImageFile.FileName);
-                string filePath = Path.Combine(_env.WebRootPath, "images", nameRandom);
+                string filePath = Path.Combine(imageFolder, nameRandom);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
@@ -136,7 +180,11 @@ namespace SportSwipe.Controllers
                 }
                 newEvent.ImageUrl = "/images/" + nameRandom;
             }
-
+            else if (!string.IsNullOrEmpty(ImageUrl))
+            {
+                newEvent.ImageUrl = ImageUrl;
+            }
+            newEvent.Approved = true;
             if (ModelState.IsValid)
             {
                 _context.Events.Add(newEvent);

@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<SportSwipe.Models.Event>
+
 @{
     ViewData["Title"] = "Znajdź wydarzenie sportowe";
 }
@@ -12,8 +13,10 @@
                 Znajduj wydarzenia sportowe w stylu swipe.
             </h1>
 
-            <div class="home-hero__description">
-                @Html.Raw(ViewData["homeHeroDescription"])
+            <div class="home-hero__description" data-cms="hero_opis">
+                <p>
+                    Przeglądaj maratony, triathlony, HYROX, biegi górskie, zawody rowerowe i inne wydarzenia sportowe w jednym miejscu.
+                </p>
             </div>
 
             <div class="home-hero__actions">
@@ -92,6 +95,10 @@
             <option value="Średni">Średni</option>
             <option value="Trudny">Trudny</option>
         </select>
+
+        <button class="filters__clear" id="clearFiltersButton" type="button">
+            Wyczyść filtry
+        </button>
     </div>
 
     <div class="swipe">
@@ -133,74 +140,80 @@
     <div class="submit-event-section__container">
         <div class="submit-event-section__content">
             <span class="section-label">Zgłoszenie wydarzenia</span>
+            <div data-cms="user_add_form">
             <h2>Dodaj swoje wydarzenie sportowe</h2>
             <p>
                 Znasz ciekawy bieg, triathlon, zawody rowerowe albo wydarzenie fitness?
                 Wypełnij formularz, a zgłoszenie trafi do administratora do weryfikacji.
             </p>
+            </div>
         </div>
+        <form class="submit-event-form" id="submitEventForm" asp-controller="Home" asp-action="CreateUserEvent" method="post">
+            @Html.AntiForgeryToken()
 
-        <form class="submit-event-form" id="submitEventForm">
             <div class="submit-event-form__grid">
                 <div class="form-field">
-                    <label for="submittedEventName">Nazwa wydarzenia</label>
-                    <input type="text" id="submittedEventName" name="name" placeholder="Np. Bieg Niepodległości" required>
+                    <label for="Name">Nazwa wydarzenia</label>
+                    <input type="text" id="Name" name="Name" placeholder="Np. Bieg Niepodległości" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedSportType">Rodzaj wydarzenia</label>
-                    <select id="submittedSportType" name="sportType" required>
-                        <option value="">Wybierz rodzaj</option>
-                        <option value="Bieg">Bieg</option>
-                        <option value="Maraton">Maraton</option>
-                        <option value="Triathlon">Triathlon</option>
-                        <option value="HYROX">HYROX</option>
-                        <option value="Rower">Rower</option>
-                        <option value="Fitness">Fitness</option>
+                    <label for="CategoryId">Kategoria wydarzenia</label>
+                    <select id="CategoryId" name="CategoryId" class="form-select" asp-items="ViewBag.Categories" required>
+                        <option value="">-- Wybierz kategorię --</option>
                     </select>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedCity">Miasto</label>
-                    <input type="text" id="submittedCity" name="city" placeholder="Np. Kraków" required>
+                    <label for="Country">Kraj</label>
+                    <input type="text" id="Country" name="Country" placeholder="Np. Polska" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedDate">Data wydarzenia</label>
-                    <input type="date" id="submittedDate" name="date" required>
+                    <label for="City">Miasto</label>
+                    <input type="text" id="City" name="City" placeholder="Np. Kraków" required>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedDifficulty">Poziom trudności</label>
-                    <select id="submittedDifficulty" name="difficulty" required>
+                    <label for="Date">Data wydarzenia</label>
+                    <input type="date" id="Date" name="Date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="DifficultyLevel">Poziom trudności</label>
+                    <select id="DifficultyLevel" name="DifficultyLevel" required>
                         <option value="">Wybierz poziom</option>
                         <option value="Łatwy">Łatwy</option>
                         <option value="Średni">Średni</option>
                         <option value="Trudny">Trudny</option>
+                        <option value="Ekstremalny">Ekstremalny</option>
                     </select>
                 </div>
 
                 <div class="form-field">
-                    <label for="submittedPrice">Cena</label>
-                    <input type="text" id="submittedPrice" name="price" placeholder="Np. 120 zł" required>
+                    <label for="Price">Cena</label>
+                    <input type="number" step="0.01" id="Price" name="Price" placeholder="120" required>
                 </div>
             </div>
 
             <div class="form-field">
-                <label for="submittedDescription">Opis wydarzenia</label>
-                <textarea id="submittedDescription" name="description" rows="5" placeholder="Krótko opisz wydarzenie, poziom trudności, trasę albo zasady udziału." required></textarea>
+                <label for="Description">Opis wydarzenia</label>
+                <textarea id="Description" name="Description" rows="5" placeholder="Krótko opisz wydarzenie, poziom trudności, trasę albo zasady udziału." required></textarea>
             </div>
 
             <div class="form-field">
-                <label for="submittedLink">Link do zapisów</label>
-                <input type="url" id="submittedLink" name="registrationLink" placeholder="https://...">
+                <label for="ImageUrl">Link do zdjęcia (URL)</label>
+                <input type="text" id="ImageUrl" name="ImageUrl" placeholder="https://photo.pl/obrazek.jpg" required>
+            </div>
+
+            <div class="form-field">
+                <label for="RegistrationLink">Link do zapisów</label>
+                <input type="text" id="RegistrationLink" name="RegistrationLink" placeholder="https://...">
             </div>
 
             <button type="submit" class="btn btn--primary submit-event-form__button">
                 Wyślij do weryfikacji
             </button>
-
-            
         </form>
     </div>
 </section>
@@ -227,7 +240,7 @@
             <h2>SportSwipe powstał z połączenia technologii, sportu i potrzeby prostszego wyszukiwania wydarzeń</h2>
         </div>
 
-        <div class="about-section__content">
+        <div class="about-section__content" data-cms="about_us">
             <p>
                 Jesteśmy studentami kierunku Informatyka i Ekonometria, którzy interesują się nowymi technologiami,
                 analizą danych oraz aktywnym stylem życia. Podczas szukania wydarzeń sportowych zauważyliśmy,
@@ -245,8 +258,6 @@
                 Projekt tworzą Kuba, Filip, Karolina i Weronika. Każda osoba odpowiada za inną część aplikacji,
                 między innymi frontend, backend, panel administracyjny, bazę danych oraz dokumentację.
             </p>
-
-            
         </div>
     </div>
 </section>
@@ -254,14 +265,15 @@
 <section class="privacy-section" id="privacy">
     <div class="privacy-section__container">
         <span class="section-label">Prywatność</span>
+        <div data-cms="privacy_policy_section">
         <h2>Polityka prywatności</h2>
         <p>
             Ta sekcja stanowi miejsce na finalną treść polityki prywatności aplikacji SportSwipe.
             Aktualnie ma charakter informacyjny i projektowy.
         </p>
-
+        </div>
         <div class="privacy-list">
-            <article>
+            <article data-cms ="privacy_policy_data_form">
                 <h3>Dane z formularza</h3>
                 <p>
                     Informacje podane w formularzu zgłoszenia wydarzenia są wykorzystywane wyłącznie
@@ -269,7 +281,7 @@
                 </p>
             </article>
 
-            <article>
+            <article data-cms="privacy_policy_data">
                 <h3>Zakres danych</h3>
                 <p>
                     Formularz może obejmować podstawowe informacje o wydarzeniu, takie jak nazwa, miasto,
@@ -277,7 +289,7 @@
                 </p>
             </article>
 
-            <article>
+            <article data-cms="privacy_policy_info">
                 <h3>Wersja projektowa</h3>
                 <p>
                     Aktualna treść ma charakter demonstracyjny i może zostać zastąpiona finalną wersją
@@ -290,7 +302,7 @@
 
 
 <section class="contact-section" id="contact">
-    <div class="contact-section__container">
+    <div class="contact-section__container" data-cms="contact_section">
         <h2>SportSwipe</h2>
         <p>Aplikacja webowa do wyszukiwania wydarzeń sportowych.</p>
     </div>
@@ -310,7 +322,26 @@
         <p>Twoje wydarzenie zostało wysłane do weryfikacji administratora.</p>
     </div>
 </div>
+
 <script>
     var dbEventsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
     window.eventsFromDatabase = dbEventsData;
 </script>
+<script src="~/js/cms-fetch.js"></script>
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            showSubmissionToast("Dziękujemy!", "@Html.Raw(@TempData["SuccessMessage"])", false);
+        });
+    </script>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            showSubmissionToast("Uwaga", "@Html.Raw(@TempData["ErrorMessage"])", true);
+        });
+    </script>
+}

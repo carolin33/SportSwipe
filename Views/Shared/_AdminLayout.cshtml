@@ -9,45 +9,53 @@
     <link rel="stylesheet" href="~/SportSwipe.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="d-flex">
-        <div class="bg-light border-end" style="width: 250px; min-height: 100vh;">
-            <div class="p-3 text-center border-bottom">
-                <a class="site-navbar__brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="site-navbar__logo">S</span>
-                    Panel CMS
-                </a>
+    <div class="container-fluid p-0">
+        <div class="row g-0 min-vh-100">
+
+            <div class="col-12 col-md-3 col-xl-2 bg-light border-end d-flex flex-column">
+                <div class="p-3 text-center border-bottom">
+                    <a class="site-navbar__brand text-decoration-none text-dark" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="site-navbar__logo fw-bold">S</span>
+                        <span class="fw-bold fs-5">Panel CMS</span>
+                    </a>
+                </div>
+
+                <ul class="nav flex-column p-3 mb-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Admin" asp-action="Index">Pulpit</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="Index">Lista Wydarzeń</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="Create">Dodaj Wydarzenie</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="PendingEvents">Wydarzenia do akceptacji</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="AdminContent" asp-action="Index">Zarządzanie Treścią</a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <form asp-controller="AdminLogin" asp-action="Logout" method="post">
+                            <button type="submit" class="nav-link text-danger fw-bold btn btn-link text-start w-100">
+                                Wyloguj się
+                            </button>
+                        </form>
+                    </li>
+                </ul>
             </div>
 
-            <ul class="nav flex-column p-3">
-                <li class="nav-item">
-                    <a class="nav-link text-dark" asp-controller="Admin" asp-action="Index">Pulpit</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="Index">Lista Wydarzeń</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" asp-controller="AdminEvent" asp-action="Create">Dodaj Wydarzenie</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" asp-controller="AdminContent" asp-action="Index">Zarządzanie Treścią</a>
-                </li>
-                <li class="nav-item mt-3">
-                    <form asp-controller="AdminLogin" asp-action="Logout" method="post">
-                        <button type="submit" class="nav-link text-dark fw-bold btn btn-link text-start w-100">
-                            Wyloguj się
-                        </button>
-                    </form>
-                </li>
-            </ul>
-        </div>
+            <div id="page-content-wrapper" class="col-12 col-md-9 col-xl-10 d-flex flex-column bg-white" style="min-width: 0;">
+                <nav class="navbar navbar-light bg-light border-bottom p-3">
+                    <span class="navbar-text fw-bold">Panel Administracyjny</span>
+                </nav>
 
-        <div id="page-content-wrapper" class="flex-grow-1">
-            <nav class="navbar navbar-light bg-light border-bottom p-3">
-                <span class="navbar-text fw-bold">Panel Administracyjny</span>
-            </nav>
-            <div class="container-fluid p-4">
-                @RenderBody()
+                <div class="container-fluid p-4">
+                    @RenderBody()
+                </div>
             </div>
+
         </div>
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

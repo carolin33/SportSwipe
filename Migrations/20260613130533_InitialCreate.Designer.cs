@@ -12,7 +12,7 @@ using SportSwipe.Data;
 namespace SportSwipe.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260611213718_InitialCreate")]
+    [Migration("20260613130533_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -49,6 +49,9 @@ namespace SportSwipe.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Approved")
+                        .HasColumnType("bit");
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");

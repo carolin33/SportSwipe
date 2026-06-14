@@ -4,6 +4,48 @@ let allMappedEvents = [];
 let savedEvents = [];
 let isAnimating = false;
 
+function getEventImageBySportType(sportType) {
+    const normalizedSportType = (sportType || "").toLowerCase();
+
+    if (
+        normalizedSportType.includes("bieg górski") ||
+        normalizedSportType.includes("bieg gorski") ||
+        normalizedSportType.includes("trail")
+    ) {
+        return "/images/events/mountain-running.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("triathlon")
+    ) {
+        return "/images/events/triathlon.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("kolarski") ||
+        normalizedSportType.includes("rower") ||
+        normalizedSportType.includes("kolar")
+    ) {
+        return "/images/events/cycling.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("hyrox")
+    ) {
+        return "/images/events/hyrox.jpg";
+    }
+
+    if (
+        normalizedSportType.includes("maraton") ||
+        normalizedSportType.includes("półmaraton") ||
+        normalizedSportType.includes("polmaraton") ||
+        normalizedSportType.includes("bieg")
+    ) {
+        return "/images/events/running.jpg";
+    }
+
+    return "/images/events/running.jpg";
+}
 function renderCurrentEvent() {
     const eventCard = document.getElementById("eventCard");
     const event = visibleEvents[currentEventIndex];
@@ -21,8 +63,22 @@ function renderCurrentEvent() {
         return;
     }
 
+    const imagePath = getEventImageBySportType(event.sportType);
+
     eventCard.innerHTML = `
-        <div class="event-card__image">
+        <div class="event-card__image" style="
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(15, 23, 42, 0.08) 0%,
+                    rgba(15, 23, 42, 0.38) 45%,
+                    rgba(15, 23, 42, 0.86) 100%
+                ),
+                url('${imagePath}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        ">
             <span class="event-card__badge" id="eventSportType">${event.sportType}</span>
         </div>
         <div class="event-card__body">
@@ -44,22 +100,22 @@ function renderCurrentEvent() {
         eventCard.classList.add("event-card--enter");
     });
 }
-
 function renderSavedEvents() {
     const savedEventsList = document.getElementById("savedEventsList");
-    const savedEventsEmpty = document.getElementById("savedEventsEmpty");
 
-    if (!savedEventsList || !savedEventsEmpty) return;
+    if (!savedEventsList) return;
 
     if (savedEvents.length === 0) {
-        savedEventsEmpty.style.display = "block";
+        savedEventsList.innerHTML = `
+            <p class="saved-events__empty" id="savedEventsEmpty">
+                Nie masz jeszcze zapisanych wydarzeń.
+            </p>
+        `;
         return;
     }
 
-    savedEventsEmpty.style.display = "none";
-
     const savedCards = savedEvents
-        .map((event) => {
+        .map((event, index) => {
             return `
                 <article class="saved-event-card">
                     <div>
@@ -67,20 +123,36 @@ function renderSavedEvents() {
                         <h3>${event.name}</h3>
                         <p>${event.city} - ${event.date}</p>
                     </div>
+
                     <div class="saved-event-card__meta">
                         <span>${event.difficulty}</span>
                         <span>${event.price}</span>
+
+                        <button
+                            class="saved-event-card__remove"
+                            type="button"
+                            data-saved-index="${index}"
+                            aria-label="Usuń zapisane wydarzenie">
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </article>
             `;
-        }).join("");
+        })
+        .join("");
 
-    savedEventsList.innerHTML = `
-        <p class="saved-events__empty" id="savedEventsEmpty" style="display: none;">
-            Nie masz jeszcze zapisanych wydarzeń.
-        </p>
-        ${savedCards}
-    `;
+    savedEventsList.innerHTML = savedCards;
+
+    const removeButtons = savedEventsList.querySelectorAll(".saved-event-card__remove");
+
+    removeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const eventIndex = Number(button.dataset.savedIndex);
+
+            savedEvents.splice(eventIndex, 1);
+            renderSavedEvents();
+        });
+    });
 }
 
 function saveCurrentEvent() {
@@ -117,6 +189,7 @@ function initDynamicFilters() {
     const sportSelect = document.getElementById("sportTypeFilter");
     const citySelect = document.getElementById("cityFilter");
     const difficultySelect = document.getElementById("difficultyFilter");
+    const clearFiltersButton = document.getElementById("clearFiltersButton");
 
     if (!sportSelect || !citySelect || !difficultySelect) return;
 
@@ -148,6 +221,19 @@ function initDynamicFilters() {
     sportSelect.addEventListener("change", applyFilters);
     citySelect.addEventListener("change", applyFilters);
     difficultySelect.addEventListener("change", applyFilters);
+
+    if (clearFiltersButton) {
+        clearFiltersButton.addEventListener("click", () => {
+            sportSelect.value = "";
+            citySelect.value = "";
+            difficultySelect.value = "";
+
+            visibleEvents = [...allMappedEvents];
+            currentEventIndex = 0;
+            renderCurrentEvent();
+        });
+    }
+
 }
 
 function initSwipe() {
@@ -182,9 +268,32 @@ function initSwipe() {
         };
     }
 
+    document.addEventListener("keydown", (event) => {
+        const activeElement = document.activeElement;
+        const isTyping =
+            activeElement &&
+            (
+                activeElement.tagName === "INPUT" ||
+                activeElement.tagName === "TEXTAREA" ||
+                activeElement.tagName === "SELECT"
+            );
+
+        if (isTyping) {
+            return;
+        }
+
+        if (event.key === "ArrowRight") {
+            saveCurrentEvent();
+            showNextEvent("right");
+        }
+
+        if (event.key === "ArrowLeft") {
+            showNextEvent("left");
+        }
+    });
+
     initDynamicFilters();
     renderCurrentEvent();
     renderSavedEvents();
 }
 
-document.addEventListener("DOMContentLoaded", initSwipe);

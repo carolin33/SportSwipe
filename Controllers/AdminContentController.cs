@@ -4,7 +4,7 @@ using SportSwipe.Data;
 using SportSwipe.Models;
 namespace SportSwipe.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AdminContentController : Controller
     {
         private readonly AppDbContext _context;
