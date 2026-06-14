@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SportSwipe.Services;
+using System.Security.Claims;
 namespace SportSwipe.Controllers
 {
     public class EventsController : Controller
@@ -21,15 +23,26 @@ namespace SportSwipe.Controllers
             return View(ev);
         }
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Swipe(int eventId,string status)
         {
-            int userId = 1;
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             await _eventService.SaveSwipeAsync(userId, eventId, status);
             return Ok();
         }
+        [HttpPost]
+        [Authorize]
+        public async Task<IActionResult> RemoveSwipe(int eventId)
+        {
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            await _eventService.RemoveSwipeAsync(userId, eventId);
+
+            return Ok();
+        }
+        [Authorize]
         public async Task<IActionResult> Liked()
         {
-            int userId = 1;
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var events = await _eventService.GetLikedEventsAsync(userId);
             return View(events);
         }

@@ -5,6 +5,8 @@
 </p>
 <p class="fw-bold text-danger">@Model.Name ?</p>
 <form method="post" asp-action="Delete">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger fw-bold mb-3"></div>
     <input type="hidden" asp-for="Id"/>
     @if (ViewBag.IsPendingApproval == true)
     {

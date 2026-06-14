@@ -1,6 +1,9 @@
 ﻿@model SportSwipe.Models.PageContent
 
 <form method="post" asp-action="Create" style="max-width: 600px;">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger fw-bold mb-3"></div>
+    <div asp-validation-summary="All" class="text-danger fw-bold mb-3"></div>
     <div class="mb-3">
         <label asp-for="SectionName" class="form-label">Nazwa Sekcji</label>
         <input asp-for="SectionName" class="form-control" />

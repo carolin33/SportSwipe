@@ -20,7 +20,21 @@
             </div>
 
             <div class="home-hero__actions">
-                <a href="#find-event" class="btn btn--primary">Znajdź wydarzenie</a>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline-block;">
+                        <button type="submit" class="btn btn--secondary" style="border-color: #dc3545; color: #dc3545;">
+                            Wyloguj (@User.Identity.Name)
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <button type="button" class="btn btn--primary" data-bs-toggle="modal" data-bs-target="#authModal">
+                        Zaloguj/Zarejestruj
+                    </button>
+                }
+                <a href="#find-event" class="btn btn--secondary">Znajdź wydarzenie</a>
                 <a href="#saved" class="btn btn--secondary">Zobacz zapisane</a>
             </div>
         </div>
@@ -141,11 +155,11 @@
         <div class="submit-event-section__content">
             <span class="section-label">Zgłoszenie wydarzenia</span>
             <div data-cms="user_add_form">
-            <h2>Dodaj swoje wydarzenie sportowe</h2>
-            <p>
-                Znasz ciekawy bieg, triathlon, zawody rowerowe albo wydarzenie fitness?
-                Wypełnij formularz, a zgłoszenie trafi do administratora do weryfikacji.
-            </p>
+                <h2>Dodaj swoje wydarzenie sportowe</h2>
+                <p>
+                    Znasz ciekawy bieg, triathlon, zawody rowerowe albo wydarzenie fitness?
+                    Wypełnij formularz, a zgłoszenie trafi do administratora do weryfikacji.
+                </p>
             </div>
         </div>
         <form class="submit-event-form" id="submitEventForm" asp-controller="Home" asp-action="CreateUserEvent" method="post">
@@ -202,8 +216,8 @@
             </div>
 
             <div class="form-field">
-                <label for="ImageUrl">Link do zdjęcia (URL)</label>
-                <input type="text" id="ImageUrl" name="ImageUrl" placeholder="https://photo.pl/obrazek.jpg" required>
+                <label for="ImageUrl">Link do zdjęcia (URL) - opcjonalne</label>
+                <input type="text" id="ImageUrl" name="ImageUrl" placeholder="https://photo.pl/obrazek.jpg">
             </div>
 
             <div class="form-field">
@@ -217,7 +231,6 @@
         </form>
     </div>
 </section>
-
 <section class="saved-section" id="saved">
     <div class="saved-section__container">
         <span class="section-label">Zapisane</span>
@@ -226,13 +239,60 @@
             Tutaj pojawią się wydarzenia, które oznaczysz jako interesujące.
         </p>
 
-        <div class="saved-events" id="savedEventsList">
-            <p class="saved-events__empty" id="savedEventsEmpty">
-                Nie masz jeszcze zapisanych wydarzeń.
-            </p>
-        </div>
+        @if (User.Identity.IsAuthenticated)
+        {
+                <div class="saved-events" id="savedEventsList">
+                @if (ViewBag.SavedEvents != null && ((IEnumerable<SportSwipe.Models.Event>)ViewBag.SavedEvents).Any())
+                {   
+                    @foreach (var ev in ViewBag.SavedEvents)
+                    {
+                        <article class="saved-event-card">
+                            <div>
+                                <span class="saved-event-card__type">@ev.SportType</span>
+                                <h3>@ev.Name</h3>
+                                <p>@ev.City - @ev.Date.ToShortDateString()</p>
+                            </div>
+
+                            <div class="saved-event-card__meta">
+                                <span>@ev.DifficultyLevel</span>
+                                <span>@ev.Price zł</span>
+            
+                                @if(!string.IsNullOrEmpty(ev.RegistrationLink))
+                                {
+                                    <a href="@ev.RegistrationLink" target="_blank" class="btn btn--primary" style="padding: 3px 12px; font-size: 0.85rem; margin-right: auto; margin-left: 15px;">
+                                        Zapisz się 
+                                    </a>
+                                }
+
+                                <button class="saved-event-card__remove" type="button" data-event-id="@ev.Id" aria-label="Usuń zapisane wydarzenie">
+                                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    }
+                }
+                else
+                {
+                            <p class="saved-events__empty" id="savedEventsEmpty">
+                                Nie masz jeszcze zapisanych wydarzeń.
+                            </p>
+                }
+                </div>
+        }
+        else
+        {
+                <div class="saved-events">
+                    <p class="saved-events__empty">
+                        Nic tutaj nie ma. Załóż konto lub zaloguj się.
+                    </p>
+                    <button type="button" class="btn btn--primary mt-3" data-bs-toggle="modal" data-bs-target="#authModal">
+                        Zaloguj / Zarejestruj
+                    </button>
+                </div>
+        }
     </div>
 </section>
+
 <section class="about-section" id="about">
     <div class="about-section__container">
         <div>
@@ -322,7 +382,43 @@
         <p>Twoje wydarzenie zostało wysłane do weryfikacji administratora.</p>
     </div>
 </div>
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="authModalLabel">Dołącz do SportSwipe</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+            </div>
+            <div class="modal-body">
 
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <h6 class="mb-3">Mam już konto</h6>
+                    <div class="mb-2">
+                        <input type="text" name="email" class="form-control" placeholder="Email" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" name="password" class="form-control" placeholder="Hasło" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Zaloguj się</button>
+                </form>
+
+                <hr class="my-4" />
+
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    <h6 class="mb-3">Nowe konto</h6>
+                    <div class="mb-2">
+                        <input type="email" name="email" class="form-control" placeholder="Twój e-mail" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" name="password" class="form-control" placeholder="Hasło (min. 4 znaki)" required />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Zarejestruj się</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
 <script>
     var dbEventsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
     window.eventsFromDatabase = dbEventsData;

@@ -30,7 +30,7 @@ namespace SportSwipe.Services
             return await query.ToListAsync();
         }
 
-        public async Task<List<Event>> GetLikedEventsAsync(int userId)
+        public async Task<List<Event>> GetLikedEventsAsync(string userId)
         {
             return await contextTemp.SavedEvents
                 .Where(s => s.UserId == userId && s.Status == "Liked")
@@ -38,7 +38,7 @@ namespace SportSwipe.Services
                 .ToListAsync();
         }
 
-        public async Task SaveSwipeAsync(int userID, int eventId, string status)
+        public async Task SaveSwipeAsync(string userID, int eventId, string status)
         {
             var saved = new SavedEvent
             {
@@ -49,6 +49,15 @@ namespace SportSwipe.Services
             contextTemp.SavedEvents.Add(saved);
             await contextTemp.SaveChangesAsync();
 
+        }
+        public async Task RemoveSwipeAsync(string userId, int eventId)
+        {
+            var savedEvent = await contextTemp.SavedEvents.FirstOrDefaultAsync(s => s.UserId == userId && s.EventId == eventId);
+            if(savedEvent!=null)
+            {
+                contextTemp.SavedEvents.Remove(savedEvent);
+                await contextTemp.SaveChangesAsync();
+            }
         }
     }
 }
