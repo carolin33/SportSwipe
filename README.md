@@ -246,9 +246,9 @@ Dokumentacja projektu znajduje się w folderze `Docs`.
 
 Dostępne pliki:
 
-* [User Manual](Docs/User_Manual.md) — instrukcja użytkownika aplikacji (dla osób nietechnicznych)
-* [Technical Documentation](Docs/Technical_Documentation.md) — dokumentacja techniczna projektu
-* `Screenshots/` — zrzuty ekranu wykorzystane w instrukcji użytkownika
+* [User Manual](Docs/User_Manual.md) - instrukcja użytkownika aplikacji (dla osób nietechnicznych)
+* [Technical Documentation](Docs/Technical_Documentation.md) - dokumentacja techniczna projektu
+* `Screenshots/` - zrzuty ekranu wykorzystane w instrukcji użytkownika
 
 ---
 
