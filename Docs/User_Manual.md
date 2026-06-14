@@ -181,11 +181,11 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 ## 10. Logowanie do panelu administracyjnego
 
 1. Otwórz stronę logowania do panelu administracyjnego.
-W pasku adresu dopisz na końcu adresu `/admin`.
+W pasku adresu dopisz na końcu adresu `/AdminLogin/Login`.
 
 Przykład:
 
-`https://localhost:xxxx/admin`
+`https://localhost:xxxx/AdminLogin/Login`
 
 2. Wpisz login administratora.
 3. Wpisz hasło administratora.
@@ -249,17 +249,25 @@ Przykład:
   <img src="Screenshots/admin_add_event.png" alt="Admin add event">
 </p>
 
+**UWAGA** <br>
+Wszystkie pola (nie dotyczące zdjęc) muszą zostać wypełnione.
+
 ---
 
 ## 14. Obsługa zgłoszonego wydarzenia
 
 1. Jeżeli użytkownik zgłosi nowe wydarzenie przez formularz `Dodaj wydarzenie`, administrator może sprawdzić je w panelu CMS.
 2. W tym celu przejdź do panelu administratora.
-3. Otwórz listę wydarzeń lub odpowiednią sekcję zgłoszeń, jeśli jest dostępna w aplikacji.
+3. Kliknij przycisk `Wydarzenia do akceptacji`.
+<p align="center">
+  <img src="Screenshots/accept_event.png" alt="Events to accept">
+</p>
+
 4. Sprawdź dane przesłane przez użytkownika.
 5. Jeżeli dane są poprawne, możesz zostawić wydarzenie w bazie lub edytować je przed publikacją.
 6. Jeżeli wydarzenie jest błędne, możesz je usunąć z listy.
 
+Dane można filtrować po `nazwie` lub numerze `id`. Po wpisaniu szukanej wartości wystarczy kliknąć `Szukaj`. Po znalezieniu wydarzenia można wyłączyć filtry przy pomocy szarego przycisku obok `Wyczyść`.
 
 ---
 
@@ -267,6 +275,10 @@ Przykład:
 
 1. Zaloguj się do panelu administracyjnego.
 2. W menu po lewej stronie kliknij opcję `Zarządzanie Treścią`.
+<p align="center">
+  <img src="Screenshots/content_management.png" alt="Content management">
+</p>
+
 3. Na ekranie pojawi się tabela z sekcjami treści. W tabeli widoczne są kolumny:
    - `Id`
    - `Nazwa Sekcji`
@@ -276,21 +288,24 @@ Przykład:
 4. Aby dodać nową sekcję tekstową, kliknij przycisk `Dodaj nową sekcję`.
 
 <p align="center">
-  <img src="Screenshots/content_management.png" alt="Content management">
+  <img src="Screenshots/new_section.png" alt="New content section">
 </p>
 
 5. W formularzu uzupełnij:
    - `Nazwa Sekcji` - nazwę miejsca lub sekcji, której dotyczy treść,
    - `Tytuł` - tytuł widoczny dla użytkownika,
    - `Zawartość` - główny tekst sekcji.
+<p align="center">
+  <img src="Screenshots/add_section_page.png" alt="Section page">
+</p>
+
 6. W polu `Zawartość` możesz skorzystać z edytora tekstu, np. pogrubić tekst, dodać link, obrazek, tabelę lub listę.
 7. Kliknij przycisk `Dodaj`, aby zapisać nową sekcję.
 8. Jeżeli nie chcesz zapisywać zmian, kliknij `Anuluj`.
 9. Po zapisaniu wróć na stronę publiczną i sprawdź, czy nowa lub zmieniona treść jest widoczna.
 
-<p align="center">
-  <img src="Screenshots/new_section.png" alt="New content section">
-</p>
+**UWAGA** <br>
+Wszystkie pola muszą zostać wypełnione.
 
 ---
 
