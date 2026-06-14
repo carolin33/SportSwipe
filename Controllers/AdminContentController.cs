@@ -39,9 +39,16 @@ namespace SportSwipe.Controllers
                 return NotFound();
             }
             if (ModelState.IsValid) {
-                _context.PageContents.Update(newContent);
-                _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    _context.PageContents.Update(newContent);
+                    _context.SaveChanges();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+                }
             }
             return View(newContent);
         }
@@ -63,9 +70,16 @@ namespace SportSwipe.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.PageContents.Update(updatedContent);
-                _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    _context.PageContents.Update(updatedContent);
+                    _context.SaveChanges();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+                }
             }
             return View(updatedContent);
         }
@@ -86,8 +100,15 @@ namespace SportSwipe.Controllers
             var contentToDelete = _context.PageContents.FirstOrDefault(e => e.Id == id);
             if (contentToDelete != null)
             {
-                _context.PageContents.Remove(contentToDelete);
-                _context.SaveChanges();
+                try
+                {
+                    _context.PageContents.Remove(contentToDelete);
+                    _context.SaveChanges();
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+                }
             }
             return RedirectToAction(nameof(Index));
         }

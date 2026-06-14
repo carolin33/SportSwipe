@@ -125,10 +125,17 @@ namespace SportSwipe.Controllers
             modifEvent.Approved = true;
             if (ModelState.IsValid)
             {
-                _context.Events.Update(modifEvent);
-                _context.SaveChanges();
-                if (wasApproved == true) return RedirectToAction(nameof(Index));
-                else return RedirectToAction("PendingEvents");
+                try
+                {
+                    _context.Events.Update(modifEvent);
+                    _context.SaveChanges();
+                    if (wasApproved == true) return RedirectToAction(nameof(Index));
+                    else return RedirectToAction("PendingEvents");
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+                }
             }
 
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
@@ -157,12 +164,17 @@ namespace SportSwipe.Controllers
                         System.IO.File.Delete(filePath);
                     }
                 }
-
-                _context.Events.Remove(eventToDelete);
-                _context.SaveChanges();
-                if (eventToDelete.Approved == true) return RedirectToAction(nameof(Index));
-                else return RedirectToAction("PendingEvents");
-
+                try
+                {
+                    _context.Events.Remove(eventToDelete);
+                    _context.SaveChanges();
+                    if (eventToDelete.Approved == true) return RedirectToAction(nameof(Index));
+                    else return RedirectToAction("PendingEvents");
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+                }
             }
             return RedirectToAction(nameof(Index));
         }
@@ -227,9 +239,16 @@ namespace SportSwipe.Controllers
             newEvent.Approved = true;
             if (ModelState.IsValid)
             {
-                _context.Events.Add(newEvent);
-                _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    _context.Events.Add(newEvent);
+                    _context.SaveChanges();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+                }
             }
 
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", newEvent.CategoryId);

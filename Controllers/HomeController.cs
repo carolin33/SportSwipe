@@ -76,6 +76,7 @@ public class HomeController : Controller
         }
 
         ModelState.Remove("Category");
+        ModelState.Remove("ImageUrl");
 
         if (ModelState.IsValid)
         {
@@ -85,16 +86,35 @@ public class HomeController : Controller
             if (chosenCategory != null)
             {
                 newUserEvent.SportType = chosenCategory.Name;
+
+                if (string.IsNullOrWhiteSpace(newUserEvent.ImageUrl))
+                {
+                    newUserEvent.ImageUrl = chosenCategory.Name.ToLower() switch
+                    {
+                        "kolarstwo" => "/images/events/cycling.jpg",
+                        "bieganie" => "/images/events/running.jpg",
+                        "hyrox" => "/images/events/hyrox.jpg",
+                        "biegi górskie" => "/images/events/mountain-running.jpg",
+                        "triathlon" => "/images/events/triathlon.jpg",
+                        _ => "/images/events/event-running.jpg"
+
+                    };
+                
+                }
+
             }
-
-            _context.Events.Add(newUserEvent);
-            _context.SaveChanges();
-            HttpContext.Session.SetString("LastEventSubmitTime", DateTime.UtcNow.ToString());
-
-
-
-            TempData["SuccessMessage"] = "Dziękujemy! Wydarzenie zostało przekazane do weryfikacji przez administratora.";
-            return RedirectToAction("Index","Home",fragment: "submitEventForm");
+            try
+            {
+                _context.Events.Add(newUserEvent);
+                _context.SaveChanges();
+                HttpContext.Session.SetString("LastEventSubmitTime", DateTime.UtcNow.ToString());
+                TempData["SuccessMessage"] = "Dziękujemy! Wydarzenie zostało przekazane do weryfikacji przez administratora.";
+                return RedirectToAction("Index", "Home", fragment: "submitEventForm");
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+            {
+                ModelState.AddModelError(string.Empty, "Wystąpił nieoczekiwany błąd podczas zapisywania w bazie.");
+            }
         }
 
         TempData["ErrorMessage"] = "Wystąpił błąd podczas walidacji formularza. Sprawdź wprowadzone dane.";
