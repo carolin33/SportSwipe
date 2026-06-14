@@ -8,10 +8,13 @@ namespace SportSwipe.Controllers
     public class AdminContentController : Controller
     {
         private readonly AppDbContext _context;
-        public AdminContentController(AppDbContext context)
+        private readonly IWebHostEnvironment _env;
+        public AdminContentController(AppDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            _env = env;
         }
+
         public IActionResult Index()
         {
             var pagecontents = _context.PageContents.ToList();
@@ -20,6 +23,10 @@ namespace SportSwipe.Controllers
 
         [HttpGet]
         public IActionResult Create() {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
             return View();
         }
 
@@ -27,6 +34,10 @@ namespace SportSwipe.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(PageContent newContent)
         {
+            if (!_env.IsDevelopment())
+            {
+                return NotFound();
+            }
             if (ModelState.IsValid) {
                 _context.PageContents.Update(newContent);
                 _context.SaveChanges();

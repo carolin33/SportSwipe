@@ -2,9 +2,9 @@
 
 <div class="card shadow-sm p-4">
     <h2 class="mb-4">Zarządzanie zawartością stron</h2>
-
-    <a asp-action="Create" class="btn btn-primary mb-3">Dodaj nową sekcję</a>
-
+    <environment include="Development">
+        <a asp-action="Create" class="btn btn-primary mb-3">Dodaj nową sekcję</a>
+    </environment>
     <div class="table-responsive">
         <table class="table table-striped table-hover align-middle" style="table-layout: fixed; width: 100%; min-width: 800px;">
             <thead>
