@@ -59,11 +59,6 @@ Możesz filtrować wydarzenia według:
 * lokalizacji
 * poziomu trudności
 
-W razie potrzeby można usunąć wybrane filtry klikająć przycisk po prawej stronie `Wyczyść filtry`
-<p align="center">
-  <img src="Screenshots/clear_button.png" alt="Clear filters">
-</p>
-
 ### 3.1. Filtrowanie według rodzaju wydarzenia
 
 1. Kliknij listę rozwijaną dotyczącą rodzaju wydarzenia.
@@ -101,7 +96,7 @@ W razie potrzeby można usunąć wybrane filtry klikająć przycisk po prawej st
 4. Wydarzenie zostanie dodane do listy zapisanych wydarzeń.
 
 <p align="center">
-  <img src="Screenshots/like.png" alt="Like event" width= "280">
+  <img src="Screenshots/like.png" alt="Like event">
 </p>
 
 ---
@@ -114,7 +109,7 @@ W razie potrzeby można usunąć wybrane filtry klikająć przycisk po prawej st
 4. Aplikacja pominie aktualne wydarzenie i przejdzie do kolejnej karty.
 
 <p align="center">
-  <img src="Screenshots/skip.png" alt="Skip event" width= "280">
+  <img src="Screenshots/skip.png" alt="Skip event">
 </p>
 
 ---
@@ -149,7 +144,6 @@ W razie potrzeby można usunąć wybrane filtry klikająć przycisk po prawej st
    * poziom trudności
    * cenę
    * opis wydarzenia
-	* link do zdjęcia wydarzenia
    * link do zapisów
 4. Po uzupełnieniu danych wyślij formularz
 
@@ -187,11 +181,11 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 ## 10. Logowanie do panelu administracyjnego
 
 1. Otwórz stronę logowania do panelu administracyjnego.
-W pasku adresu dopisz na końcu adresu `/admin`.
+W pasku adresu dopisz na końcu adresu `/AdminLogin/Login`.
 
 Przykład:
 
-`https://localhost:xxxx/admin`
+`https://localhost:xxxx/AdminLogin/Login`
 
 2. Wpisz login administratora.
 3. Wpisz hasło administratora.
@@ -212,7 +206,6 @@ Przykład:
    * `Pulpit` - przejście do głównego widoku panelu
    * `Lista Wydarzeń` - zarządzanie wydarzeniami
    * `Dodaj Wydarzenie` - dodanie nowego wydarzenia
-	* `Wydarzenia do akceptacji` - wypełnione formularze z wydarzeniami do akceptacji
    * `Zarządzanie Treścią` - edycja tekstów widocznych na stronie
    * `Wyloguj się` - zakończenie pracy w panelu
 
@@ -246,11 +239,7 @@ Przykład:
 
 ## 13. Dodawanie wydarzenia przez administratora
 
-1. W panelu administratora kliknij opcję `Dodaj Wydarzenie` lub na pulpicie przycisk `Dodaj nowe wydarzenie`.
-<p align="center">
-  <img src="Screenshots/admin_add_event1.png" alt="Admin add event path">
-</p>
-
+1. W panelu administratora kliknij opcję `Dodaj Wydarzenie`.
 2. Uzupełnij formularz danymi wydarzenia.
 3. Sprawdź, czy wszystkie informacje są poprawne.
 4. Zapisz wydarzenie.
@@ -260,21 +249,25 @@ Przykład:
   <img src="Screenshots/admin_add_event.png" alt="Admin add event">
 </p>
 
+**UWAGA** <br>
+Wszystkie pola (nie dotyczące zdjęc) muszą zostać wypełnione.
+
 ---
 
 ## 14. Obsługa zgłoszonego wydarzenia
 
 1. Jeżeli użytkownik zgłosi nowe wydarzenie przez formularz `Dodaj wydarzenie`, administrator może sprawdzić je w panelu CMS.
 2. W tym celu przejdź do panelu administratora.
-3. Otwórz `Wydarzenia do akceptacji`.
+3. Kliknij przycisk `Wydarzenia do akceptacji`.
 <p align="center">
-  <img src="Screenshots/accept_event.png" alt="Admin add event">
+  <img src="Screenshots/accept_event.png" alt="Events to accept">
 </p>
 
 4. Sprawdź dane przesłane przez użytkownika.
-5. Jeżeli dane są poprawne, możesz je zaakceptować klikając zielony przycisk `Akceptuj`.
-6. Jeżeli wydarzenie jest błędne, możesz je usunąć z listy poprzez kliknięcie czerwonego przycisku `Usuń`.
+5. Jeżeli dane są poprawne, możesz zostawić wydarzenie w bazie lub edytować je przed publikacją.
+6. Jeżeli wydarzenie jest błędne, możesz je usunąć z listy.
 
+Dane można filtrować po `nazwie` lub numerze `id`. Po wpisaniu szukanej wartości wystarczy kliknąć `Szukaj`. Po znalezieniu wydarzenia można wyłączyć filtry przy pomocy szarego przycisku obok `Wyczyść`.
 
 ---
 
@@ -302,11 +295,17 @@ Przykład:
    - `Nazwa Sekcji` - nazwę miejsca lub sekcji, której dotyczy treść,
    - `Tytuł` - tytuł widoczny dla użytkownika,
    - `Zawartość` - główny tekst sekcji.
+<p align="center">
+  <img src="Screenshots/add_section_page.png" alt="Section page">
+</p>
+
 6. W polu `Zawartość` możesz skorzystać z edytora tekstu, np. pogrubić tekst, dodać link, obrazek, tabelę lub listę.
 7. Kliknij przycisk `Dodaj`, aby zapisać nową sekcję.
 8. Jeżeli nie chcesz zapisywać zmian, kliknij `Anuluj`.
 9. Po zapisaniu wróć na stronę publiczną i sprawdź, czy nowa lub zmieniona treść jest widoczna.
 
+**UWAGA** <br>
+Wszystkie pola muszą zostać wypełnione.
 
 ---
 
