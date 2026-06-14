@@ -17,9 +17,57 @@
   <img src="Screenshots/home_page.png" alt="Home page">
 </p>
 
+4. Na stronie głównej znajdują się także przyciski:
+
+   * `Zaloguj/Zarejestruj` - otwarcie formularza logowania i rejestracji użytkownika
+   * `Znajdź wydarzenie` - przejście do przeglądania wydarzeń
+   * `Zobacz zapisane` - przejście do listy zapisanych wydarzeń
+
+
+
 ---
 
-## 2. Przeglądanie wydarzeń sportowych
+## 2. Logowanie i rejestracja użytkownika
+
+Aplikacja umożliwia korzystanie z konta użytkownika. Zalogowany użytkownik może zapisywać interesujące wydarzenia i później wrócić do nich w sekcji `Zapisane`.
+
+1. Na stronie głównej kliknij przycisk `Zaloguj/Zarejestruj`.
+
+<p align="center">
+  <img src="Screenshots/user_login.png" alt="User login">
+</p>
+
+2. Jeżeli masz już konto, wypełnij sekcję `Mam już konto`:
+
+   * wpisz adres e-mail w polu `Email`
+   * wpisz hasło w polu `Hasło`
+   * kliknij przycisk `Zaloguj się`
+
+3. Jeżeli nie masz konta, wypełnij sekcję `Nowe konto`:
+
+   * wpisz adres e-mail
+   * wpisz hasło
+   * kliknij przycisk `Zarejestruj się`
+
+<p align="center">
+  <img src="Screenshots/reg_example.png" alt="Registration example">
+</p>
+
+4. Po poprawnym zalogowaniu na stronie głównej pojawi się przycisk `Wyloguj` z adresem e-mail zalogowanego użytkownika.
+
+<p align="center">
+  <img src="Screenshots/logged_user.png" alt="Logged user">
+</p>
+
+5. Aby wylogować się z konta, kliknij przycisk `Wyloguj`.
+
+<p align="center">
+  <img src="Screenshots/user_logout.png" alt="User logout">
+</p>
+
+---
+
+## 3. Przeglądanie wydarzeń sportowych
 
 1. Kliknij w menu opcję `Znajdź wydarzenia`.
 
@@ -45,9 +93,9 @@
 
 ---
 
-## 3. Filtrowanie wydarzeń
+## 4. Filtrowanie wydarzeń
 
-1. Przejdź do sekcji `Znajdź wydarzenia` (jak opisano w punkcie 2)
+1. Przejdź do sekcji `Znajdź wydarzenia` (jak opisano w punkcie 3)
 2. Nad kartą wydarzenia znajdziesz filtry.
 3. Kliknij wybraną listę rozwijaną.
 4. Wybierz interesującą Cię opcję.
@@ -59,7 +107,7 @@ Możesz filtrować wydarzenia według:
 * lokalizacji
 * poziomu trudności
 
-### 3.1. Filtrowanie według rodzaju wydarzenia
+### 4.1. Filtrowanie według rodzaju wydarzenia
 
 1. Kliknij listę rozwijaną dotyczącą rodzaju wydarzenia.
 2. Wybierz jedną z dostępnych opcji, na przykład `Bieg górski`, `Maraton`, `Triathlon`, `Półmaraton`, `HYROX` lub `Wyścig kolarski`.
@@ -68,7 +116,7 @@ Możesz filtrować wydarzenia według:
   <img src="Screenshots/sport_type_filter.png" alt="Sport type filter">
 </p>
 
-### 3.2. Filtrowanie według lokalizacji
+### 4.2. Filtrowanie według lokalizacji
 
 1. Kliknij listę rozwijaną dotyczącą lokalizacji.
 2. Wybierz miasto lub miejsce, które Cię interesuje.
@@ -77,7 +125,7 @@ Możesz filtrować wydarzenia według:
   <img src="Screenshots/place.png" alt="Location filter">
 </p>
 
-### 3.3. Filtrowanie według poziomu trudności
+### 4.3. Filtrowanie według poziomu trudności
 
 1. Kliknij listę rozwijaną dotyczącą poziomu trudności.
 2. Wybierz poziom, na przykład `Łatwy`, `Średni`, `Trudny` lub `Ekstremalny`.
@@ -88,20 +136,25 @@ Możesz filtrować wydarzenia według:
 
 ---
 
-## 4. Zapisywanie wydarzenia
+## 5. Zapisywanie wydarzenia
 
 1. Przejdź do sekcji `Znajdź wydarzenia`.
 2. Sprawdź informacje na karcie wydarzenia.
 3. Kliknij przycisk z ikoną serca.
 4. Wydarzenie zostanie dodane do listy zapisanych wydarzeń.
 
+Wydarzenia zapisane przez zalogowanego użytkownika są przypisane do jego konta. Dzięki temu można wrócić do nich później w sekcji `Zapisane`.
+
 <p align="center">
   <img src="Screenshots/like.png" alt="Like event">
 </p>
 
+*Jeżeli użytkownik nie jest zalogowany, wydarzenia nie są trwale zapisywane na koncie. Aby korzystać z listy zapisanych wydarzeń, należy najpierw zalogować się lub zarejestrować.*
+
+
 ---
 
-## 5. Pomijanie wydarzenia
+## 6. Pomijanie wydarzenia
 
 1. Przejdź do sekcji `Znajdź wydarzenia`.
 2. Sprawdź informacje na karcie wydarzenia.
@@ -114,11 +167,12 @@ Możesz filtrować wydarzenia według:
 
 ---
 
-## 6. Sprawdzanie zapisanych wydarzeń
+## 7. Sprawdzanie zapisanych wydarzeń
 
-1. Kliknij w menu opcję `Zapisane`.
+1. Kliknij w menu opcję `Zapisane` albo przycisk `Zobacz zapisane` na stronie głównej.
 2. Na ekranie pojawi się lista wydarzeń oznaczonych wcześniej jako interesujące.
 3. Przy każdym wydarzeniu możesz sprawdzić podstawowe informacje, takie jak nazwa, lokalizacja, data, typ wydarzenia, poziom trudności i cena.
+4. Aby usunąć wydarzenie z listy zapisanych, kliknij ikonę `X`.
 
 <p align="center">
   <img src="Screenshots/saved_events.png" alt="Saved events">
@@ -126,7 +180,7 @@ Możesz filtrować wydarzenia według:
 
 ---
 
-## 7. Zgłoszenie nowego wydarzenia
+## 8. Zgłoszenie nowego wydarzenia
 
 1. Kliknij w menu opcję `Dodaj wydarzenie`.
 
@@ -156,7 +210,7 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 
 ---
 
-## 8. Strona „O nas”
+## 9. Strona „O nas”
 
 1. Kliknij w menu opcję `O nas`.
 2. Przeczytaj informacje o aplikacji SportSwipe, celu projektu oraz autorach.
@@ -167,7 +221,7 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 
 ---
 
-## 9. Polityka prywatności
+## 10. Polityka prywatności
 
 1. Kliknij w menu opcję `Prywatność`.
 2. Zapoznaj się z informacjami dotyczącymi danych podawanych w formularzu zgłoszenia wydarzenia.
@@ -178,7 +232,7 @@ Zgłoszone wydarzenie musi zostać sprawdzone i zaakceptowane przez administrato
 
 ---
 
-## 10. Logowanie do panelu administracyjnego
+## 11. Logowanie do panelu administracyjnego
 
 1. Otwórz stronę logowania do panelu administracyjnego.
 W pasku adresu dopisz na końcu adresu `/AdminLogin/Login`.
@@ -197,7 +251,7 @@ Przykład:
 
 ---
 
-## 11. Korzystanie z panelu administratora
+## 12. Korzystanie z panelu administratora
 
 1. Po zalogowaniu przejdziesz do panelu CMS.
 2. Po lewej stronie znajdziesz menu administracyjne.
@@ -206,6 +260,7 @@ Przykład:
    * `Pulpit` - przejście do głównego widoku panelu
    * `Lista Wydarzeń` - zarządzanie wydarzeniami
    * `Dodaj Wydarzenie` - dodanie nowego wydarzenia
+   * `Wydarzenia do akceptacji` - sprawdzanie wydarzeń zgłoszonych przez użytkowników
    * `Zarządzanie Treścią` - edycja tekstów widocznych na stronie
    * `Wyloguj się` - zakończenie pracy w panelu
 
@@ -215,7 +270,7 @@ Przykład:
 
 ---
 
-## 12. Zarządzanie wydarzeniami
+## 13. Zarządzanie wydarzeniami
 
 1. W panelu administratora kliknij opcję `Lista Wydarzeń` w menu po lewej stronie.
 2. Na ekranie pojawi się tabela ze wszystkimi wydarzeniami zapisanymi w aplikacji.
@@ -237,7 +292,7 @@ Przykład:
 
 ---
 
-## 13. Dodawanie wydarzenia przez administratora
+## 14. Dodawanie wydarzenia przez administratora
 
 1. W panelu administratora kliknij opcję `Dodaj Wydarzenie`.
 2. Uzupełnij formularz danymi wydarzenia.
@@ -250,66 +305,52 @@ Przykład:
 </p>
 
 **UWAGA** <br>
-Wszystkie pola (nie dotyczące zdjęc) muszą zostać wypełnione.
+Wszystkie pola, poza polem dotyczącym zdjęcia, muszą zostać wypełnione.
 
 ---
 
-## 14. Obsługa zgłoszonego wydarzenia
+## 15. Obsługa zgłoszonego wydarzenia
 
 1. Jeżeli użytkownik zgłosi nowe wydarzenie przez formularz `Dodaj wydarzenie`, administrator może sprawdzić je w panelu CMS.
 2. W tym celu przejdź do panelu administratora.
 3. Kliknij przycisk `Wydarzenia do akceptacji`.
+
 <p align="center">
   <img src="Screenshots/accept_event.png" alt="Events to accept">
 </p>
 
 4. Sprawdź dane przesłane przez użytkownika.
-5. Jeżeli dane są poprawne, możesz zostawić wydarzenie w bazie lub edytować je przed publikacją.
+5. Jeżeli dane są poprawne, możesz zaakceptować wydarzenie lub edytować je przed publikacją.
 6. Jeżeli wydarzenie jest błędne, możesz je usunąć z listy.
 
-Dane można filtrować po `nazwie` lub numerze `id`. Po wpisaniu szukanej wartości wystarczy kliknąć `Szukaj`. Po znalezieniu wydarzenia można wyłączyć filtry przy pomocy szarego przycisku obok `Wyczyść`.
+Dane można filtrować po `nazwie` lub numerze `id`. Po wpisaniu szukanej wartości kliknij przycisk `Szukaj`. Aby wyłączyć filtry i ponownie zobaczyć całą listę, kliknij przycisk `Wyczyść`.
 
 ---
 
-## 15. Zmiana treści na stronie
+## 16. Zarządzanie treścią strony
 
-1. Zaloguj się do panelu administracyjnego.
-2. W menu po lewej stronie kliknij opcję `Zarządzanie Treścią`.
+Panel administracyjny umożliwia edytowanie treści wyświetlanych na stronie. Dzięki temu administrator może zmienić teksty znajdujące się w wybranych sekcjach aplikacji bez konieczności edytowania kodu.
+
+1. Zaloguj się do panelu administratora.
+2. W panelu wybierz opcję `Zarządzanie Treścią`.
+
 <p align="center">
   <img src="Screenshots/content_management.png" alt="Content management">
 </p>
 
-3. Na ekranie pojawi się tabela z sekcjami treści. W tabeli widoczne są kolumny:
-   - `Id`
-   - `Nazwa Sekcji`
-   - `Tytuł`
-   - `Zawartość`
-   - `Akcje`
-4. Aby dodać nową sekcję tekstową, kliknij przycisk `Dodaj nową sekcję`.
+3. Na ekranie pojawi się lista sekcji treści dostępnych w aplikacji.
+4. Przy wybranej sekcji kliknij przycisk `Edytuj`.
+5. W formularzu możesz zmienić tytuł oraz zawartość danej sekcji.
+6. Po wprowadzeniu zmian zapisz formularz.
 
-<p align="center">
-  <img src="Screenshots/new_section.png" alt="New content section">
-</p>
+Zmieniona treść będzie widoczna w odpowiednim miejscu aplikacji.
 
-5. W formularzu uzupełnij:
-   - `Nazwa Sekcji` - nazwę miejsca lub sekcji, której dotyczy treść,
-   - `Tytuł` - tytuł widoczny dla użytkownika,
-   - `Zawartość` - główny tekst sekcji.
-<p align="center">
-  <img src="Screenshots/add_section_page.png" alt="Section page">
-</p>
+Przycisk `Dodaj nową sekcję` jest funkcją dodatkową przeznaczoną głównie do rozbudowy aplikacji. W standardowym korzystaniu z panelu administrator najczęściej edytuje istniejące sekcje, zamiast dodawać nowe.
 
-6. W polu `Zawartość` możesz skorzystać z edytora tekstu, np. pogrubić tekst, dodać link, obrazek, tabelę lub listę.
-7. Kliknij przycisk `Dodaj`, aby zapisać nową sekcję.
-8. Jeżeli nie chcesz zapisywać zmian, kliknij `Anuluj`.
-9. Po zapisaniu wróć na stronę publiczną i sprawdź, czy nowa lub zmieniona treść jest widoczna.
-
-**UWAGA** <br>
-Wszystkie pola muszą zostać wypełnione.
 
 ---
 
-## 16. Wylogowanie z panelu administratora
+## 17. Wylogowanie z panelu administratora
 
 1. Po zakończeniu pracy w panelu kliknij opcję `Wyloguj się`.
 
@@ -321,7 +362,7 @@ Wszystkie pola muszą zostać wypełnione.
 
 ---
 
-## 17. Korzystanie z aplikacji na telefonie
+## 18. Korzystanie z aplikacji na telefonie
 
 1. Otwórz aplikację na telefonie lub w widoku mobilnym przeglądarki.
 2. Skorzystaj z menu ikon znajdującego się u góry strony.
