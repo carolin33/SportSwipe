@@ -62,7 +62,7 @@ public class HomeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult CreateUserEvent(Event newUserEvent) {
+    public IActionResult CreateUserEvent([Bind("Name,CategoryId,Category,Country,City,Date,DifficultyLevel,Price,Description,RegistrationLink,ImageUrl")] Event newUserEvent) {
         var lastSubmitTimeStr = HttpContext.Session.GetString("LastEventSubmitTime");
 
         if (!string.IsNullOrEmpty(lastSubmitTimeStr))

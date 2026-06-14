@@ -24,6 +24,7 @@ namespace SportSwipe.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(PageContent newContent)
         {
             if (ModelState.IsValid) {
@@ -46,6 +47,7 @@ namespace SportSwipe.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Edit(PageContent updatedContent)
         {
             if (ModelState.IsValid)
@@ -67,6 +69,7 @@ namespace SportSwipe.Controllers
         }
         [HttpPost]
         [ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int? id)
         {
             var contentToDelete = _context.PageContents.FirstOrDefault(e => e.Id == id);

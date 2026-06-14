@@ -51,11 +51,14 @@ namespace SportSwipe.Controllers
             return View(wydarzenie);
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
 
         public IActionResult Edit(Event modifEvent, IFormFile? ImageFile, string? ImageUrl)
         {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
+            long rozmiarMaksymalny = 5 * 1024 * 1024;
+            var dozwoloneRozszerzenia = new[] { ".jpg", ".jpeg", ".png" };
 
             if (ImageFile != null && ImageFile.Length > 0 && !string.IsNullOrEmpty(ImageUrl))
             {
@@ -63,11 +66,28 @@ namespace SportSwipe.Controllers
                 ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
                 return View(modifEvent);
             }
-
-            var staryEvent = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
-
             if (ImageFile != null && ImageFile.Length > 0)
             {
+                if (ImageFile.Length > rozmiarMaksymalny)
+                {
+                    ModelState.AddModelError(string.Empty, "Plik jest za duży. Maksymalny rozmiar to 5MB");
+                    ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
+                    return View(modifEvent);
+                }
+                var rozszerzeniePliku = Path.GetExtension(ImageFile.FileName).ToLower();
+                if (!dozwoloneRozszerzenia.Contains(rozszerzeniePliku))
+                {
+                    ModelState.AddModelError(string.Empty, "Niedozwolony format pliku. Dodaj zdjęcie .jpg, .jpeg lub .png.");
+                    ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", modifEvent.CategoryId);
+                    return View(modifEvent);
+
+                }
+            }
+
+            var staryEvent = _context.Events.AsNoTracking().FirstOrDefault(e => e.Id == modifEvent.Id);
+            if (ImageFile != null && ImageFile.Length > 0)
+            {
+
                 string imageFolder = Path.Combine(_env.WebRootPath, "images");
                 if (!Directory.Exists(imageFolder)) Directory.CreateDirectory(imageFolder);
                 if (staryEvent != null && !string.IsNullOrEmpty(staryEvent.ImageUrl) && staryEvent.ImageUrl.StartsWith("/images/"))
@@ -124,6 +144,7 @@ namespace SportSwipe.Controllers
         }
         [HttpPost]
         [ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int? id) {
             var eventToDelete = _context.Events.FirstOrDefault(e => e.Id == id);
             if (eventToDelete != null)
@@ -153,11 +174,14 @@ namespace SportSwipe.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
 
         public IActionResult Create(Event newEvent, IFormFile? ImageFile, string? ImageUrl)
         {
             ModelState.Remove("Category");
             ModelState.Remove("ImageUrl");
+            long rozmiarMaksymalny = 5 * 1024 * 1024;
+            var dozwoloneRozszerzenia = new[] { ".jpg", ".jpeg", ".png" };
 
             if (ImageFile != null && ImageFile.Length > 0 && !string.IsNullOrEmpty(ImageUrl))
             {
@@ -166,8 +190,24 @@ namespace SportSwipe.Controllers
                 return View(newEvent);
             }
 
+
+
             if (ImageFile != null && ImageFile.Length > 0)
             {
+                if (ImageFile.Length > rozmiarMaksymalny)
+                {
+                    ModelState.AddModelError(string.Empty, "Plik jest za duży. Maksymalny rozmiar to 5MB");
+                    ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", newEvent.CategoryId);
+                    return View(newEvent);
+                }
+                var rozszerzeniePliku = Path.GetExtension(ImageFile.FileName).ToLower();
+                if (!dozwoloneRozszerzenia.Contains(rozszerzeniePliku))
+                {
+                    ModelState.AddModelError(string.Empty, "Niedozwolony format pliku. Dodaj zdjęcie .jpg, .jpeg lub .png.");
+                    ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name", newEvent.CategoryId);
+                    return View(newEvent);
+
+                }
                 string imageFolder = Path.Combine(_env.WebRootPath, "images");
                 if (!Directory.Exists(imageFolder)) Directory.CreateDirectory(imageFolder);
 

@@ -1,7 +1,8 @@
 ﻿@model SportSwipe.Models.PageContent
 
 <form method="post" asp-action="Edit" style="max-width: 600px;">
-
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger fw-bold mb-3"></div>
     <input type="hidden" asp-for="Id"/>
 
     <div class="mb-3">
