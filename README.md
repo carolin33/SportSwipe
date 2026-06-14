@@ -5,18 +5,19 @@ SportSwipe to aplikacja webowa do wyszukiwania wydarzeń sportowych. Projekt umo
 Aplikacja posiada również panel administracyjny CMS, który umożliwia zarządzanie wydarzeniami oraz edycję treści widocznych na stronie.
 
 ---
-
 ## Funkcjonalności
 
 ### Część publiczna aplikacji
 
 * strona główna aplikacji
+* rejestracja i logowanie użytkownika
 * przeglądanie wydarzeń sportowych w formie kart
 * filtrowanie wydarzeń według:
 
   * rodzaju wydarzenia
   * lokalizacji
   * poziomu trudności
+
 * oznaczanie wydarzeń jako interesujące
 * pomijanie wydarzeń
 * przeglądanie listy zapisanych wydarzeń
@@ -34,24 +35,45 @@ Aplikacja posiada również panel administracyjny CMS, który umożliwia zarząd
 * dodawanie wydarzeń
 * edycja wydarzeń
 * usuwanie wydarzeń
+* obsługa wydarzeń zgłoszonych przez użytkowników
+* akceptacja wydarzeń przed ich publikacją
 * zarządzanie treściami widocznymi na stronie
 * wylogowanie z panelu administratora
 
 ---
-
 ## Technologie
 
 W projekcie wykorzystano:
 
-* ASP.NET Core MVC
+### Backend
+
 * C#
+* ASP.NET Core MVC (.NET 8)
 * Entity Framework Core
-* SQL Server LocalDB
+
+### Frontend
+
 * HTML5
 * CSS3
 * JavaScript
+* Razor Views — widoki aplikacji w plikach `.cshtml`
+
+### Baza danych
+
+* SQL Server LocalDB
+
+### Biblioteki i pakiety NuGet
+
+* Microsoft.EntityFrameworkCore.SqlServer — integracja Entity Framework Core z SQL Server
+* Microsoft.EntityFrameworkCore.Tools — obsługa migracji i komend takich jak `Update-Database`
+* Bogus v35.6.5 — generowanie realistycznych danych testowych w seederze
+
+### Narzędzia i kontrola wersji
+
+* Visual Studio 2022
 * Git
 * GitHub
+
 
 ---
 
@@ -115,7 +137,13 @@ Po otwarciu projektu upewnij się, że jako projekt startowy wybrany jest projek
 
 Projekt można również pobrać z terminala, np. PowerShell, Git Bash albo terminala w Visual Studio.
 
-W tym celu wpisz komendę:
+Terminal w Visual Studio można otworzyć z górnego menu:
+
+```text
+Widok → Terminal
+```
+
+Po otwarciu terminala wpisz komendę:
 
 ```bash
 git clone https://github.com/carolin33/SportSwipe.git
@@ -163,7 +191,7 @@ Następnie w Konsoli Menedżera Pakietów wpisz komendę:
 Update-Database
 ```
 
-Po wykonaniu tej komendy zostanie utworzona lokalna baza danych `SportSwipeDb`.
+Po wykonaniu tej komendy zostanie utworzona lokalna baza danych `SportSwipe_WithLogin`.
 
 Jeżeli komenda zakończy się komunikatem `Done`, baza została poprawnie utworzona.
 
@@ -195,44 +223,20 @@ Aby przejść do panelu administracyjnego:
 2. W pasku adresu przeglądarki dopisz na końcu adresu:
 
 ```text
-/admin
+/AdminLogin/Login
 ```
 
 Przykład:
 
 ```text
-https://localhost:xxxx/admin
+https://localhost:xxxx/AdminLogin/Login
 ```
 
 3. Naciśnij `Enter`.
 4. Wpisz dane logowania administratora.
 5. Kliknij przycisk `Zaloguj się`.
 
-Dane logowania administratora:
-
-```text
-Login: Admin
-Hasło: bardzoCiezkieHaslo
-```
-
----
-
-## Instrukcja użytkownika
-
-Instrukcja obsługi aplikacji dla osoby nietechnicznej znajduje się w pliku:
-
-[Otwórz User Manual](Docs/User_Manual.md)
-
-Instrukcja opisuje:
-
-* poruszanie się po stronie publicznej,
-* przeglądanie i filtrowanie wydarzeń,
-* zapisywanie wydarzeń,
-* zgłaszanie nowego wydarzenia,
-* logowanie do panelu administracyjnego,
-* zarządzanie wydarzeniami w CMS,
-* zmianę treści na stronie,
-* korzystanie z aplikacji na urządzeniu mobilnym.
+Testowe konto administratora jest dodawane automatycznie po utworzeniu lokalnej bazy danych. Dane logowania znajdują się w pliku `DataSeeder` i służą wyłącznie do sprawdzenia działania aplikacji w środowisku lokalnym.
 
 ---
 
@@ -242,14 +246,9 @@ Dokumentacja projektu znajduje się w folderze `Docs`.
 
 Dostępne pliki:
 
-* User_Manual.md — instrukcja użytkownika aplikacji, 
-* Screenshots/ — zrzuty ekranu wykorzystane w instrukcji użytkownika.
-
-Do uzupełnienia w dalszej części projektu:
-
-* dokumentacja techniczna,
-* opis struktury bazy danych,
-* lista testów aplikacji.
+* [User Manual](Docs/User_Manual.md) — instrukcja użytkownika aplikacji (dla osób nietechnicznych)
+* [Technical Documentation](Docs/Technical_Documentation.md) — dokumentacja techniczna projektu
+* `Screenshots/` — zrzuty ekranu wykorzystane w instrukcji użytkownika
 
 ---
 
@@ -259,18 +258,50 @@ W przypadku problemów z uruchomieniem aplikacji należy sprawdzić:
 
 1. Czy projekt został pobrany z aktualnej gałęzi `main`.
 2. Czy zainstalowano `.NET SDK 8.0`.
-3. Czy wykonano komendę `Update-Database`.
-4. Czy baza danych `SportSwipeDb` została utworzona.
-5. Czy projekt uruchamiany jest przez profil `IIS Express` albo `https`.
+3. Czy projekt został otwarty przez plik `SportSwipe.sln`.
+4. Czy wykonano komendę `Update-Database`.
+5. Czy lokalna baza danych została poprawnie utworzona.
+6. Czy projekt uruchamiany jest przez profil `IIS Express`.
 
-Jeżeli pojawią się błędy związane z brakującymi pakietami, można uruchomić w terminalu:
+### Problem: komenda `Update-Database` nie jest rozpoznawana
+
+Jeżeli w Konsoli Menedżera Pakietów pojawi się błąd, że komenda `Update-Database` nie jest rozpoznawana, należy sprawdzić, czy projekt został otwarty jako rozwiązanie.
+
+Najlepiej uruchamiać projekt przez plik:
+
+```text
+SportSwipe.sln
+```
+Nie należy otwierać wyłącznie pliku:
+
+```text
+SportSwipe.csproj
+```
+Po otwarciu pliku `SportSwipe.sln` należy ponownie uruchomić:
+```text
+Narzędzia → Menedżer pakietów NuGet → Konsola Menedżera Pakietów
+```
+Następnie w polu `Projekt domyślny` powinien być widoczny projekt `SportSwipe`.
+Dopiero wtedy należy wpisać:
+```powershell
+Update-Database
+```
+### Problem: baza danych jest niespójna z migracjami
+
+Jeżeli podczas aktualizacji bazy danych pojawiają się błędy związane z istniejącymi tabelami lub brakującymi kolumnami, lokalną bazę testową można odtworzyć od nowa.
+W Konsoli Menedżera Pakietów można wpisać:
+```powershell
+Drop-Database
+```
+Po potwierdzeniu usunięcia bazy należy ponownie uruchomić:
+```powershell
+Update-Database
+```
+
+### Przydatne komendy terminala
+
+Jeżeli pojawią się błędy związane z brakującymi pakietami, można uruchomić:
 
 ```bash
 dotnet restore
-```
-
-Jeżeli trzeba sprawdzić kompilację projektu z poziomu terminala, można użyć:
-
-```bash
-dotnet build
 ```
