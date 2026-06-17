@@ -60,6 +60,34 @@
                                 <span class="site-navbar__text">Prywatność</span>
                             </a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="site-navbar__logout-form" >
+                                    <button type="submit" class="site-navbar__link site-navbar__logout-button" aria-label="Wyloguj">
+                                        <span class="site-navbar__icon">
+                                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                                        </span>
+                                        <span class="site-navbar__text">Wyloguj</span>
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <a class="site-navbar__link"
+                                   href="#"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#authModal"
+                                   aria-label="Zaloguj">
+                                    <span class="site-navbar__icon">
+                                        <i class="bi bi-person" aria-hidden="true"></i>
+                                    </span>
+                                    <span class="site-navbar__text">Zaloguj</span>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
